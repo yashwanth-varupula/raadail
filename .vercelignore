@@ -1,0 +1,4 @@
+# Exclude the standalone Express API directory from Vercel builds and framework detection.
+# /server remains intact in Git for separate Node.js backend hosting.
+server/
+server/**
