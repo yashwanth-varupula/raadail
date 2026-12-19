@@ -772,12 +772,27 @@ describe('RAADAIL Backend API Integration Tests', () => {
         }),
       /must use a public production domain/i,
     )
+    assert.throws(
+      () =>
+        loadEnv({
+          NODE_ENV: 'production',
+          MONGODB_URI: 'mongodb+srv://user:pass@cluster.mongodb.net/raadail',
+          SITE_URL: 'https://raadail.com',
+          CORS_ORIGINS: '*',
+        }),
+      /CORS_ORIGINS/,
+    )
     const prodEnv = loadEnv({
       NODE_ENV: 'production',
       MONGODB_URI: 'mongodb+srv://user:pass@cluster.mongodb.net/raadail',
       SITE_URL: 'https://raadail.com/',
-      CORS_ORIGINS: 'https://raadail.com,https://www.raadail.com',
+      CORS_ORIGINS: 'https://raadail.com/,https://www.raadail.com,https://raadail.vercel.app',
     })
     assert.equal(prodEnv.publicSiteUrl, 'https://raadail.com')
+    assert.deepEqual(prodEnv.allowedCorsOrigins, [
+      'https://raadail.com',
+      'https://www.raadail.com',
+      'https://raadail.vercel.app',
+    ])
   })
 })

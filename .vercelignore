@@ -1,4 +1,5 @@
-# Exclude the standalone Express API directory from Vercel builds and framework detection.
-# /server remains intact in Git for separate Node.js backend hosting.
+# Exclude standalone Express API directory and Render blueprint from Vercel static frontend builds.
+# /server remains intact in Git for separate Render Node.js backend hosting.
 server/
 server/**
+render.yaml

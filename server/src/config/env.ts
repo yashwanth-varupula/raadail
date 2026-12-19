@@ -84,6 +84,25 @@ const EnvSchema = z
           message: 'SITE_URL must use a public production domain, not localhost.',
         })
       }
+
+      const corsEntries = data.CORS_ORIGINS.split(',')
+        .map((origin) => origin.trim().replace(/\/$/, ''))
+        .filter(Boolean)
+
+      if (corsEntries.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['CORS_ORIGINS'],
+          message: 'CORS_ORIGINS must specify allowed production origins.',
+        })
+      } else if (corsEntries.some((origin) => origin === '*' || isLocalhostUrl(origin))) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['CORS_ORIGINS'],
+          message:
+            'CORS_ORIGINS in production must list explicit HTTPS public origins (no wildcard * or localhost).',
+        })
+      }
     }
 
     if (data.EMAIL_ENABLED) {
@@ -120,7 +139,7 @@ export function loadEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
   }
 
   const allowedCorsOrigins = parsed.data.CORS_ORIGINS.split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/$/, ''))
     .filter(Boolean)
 
   const publicSiteUrl = (

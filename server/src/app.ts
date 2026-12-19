@@ -63,6 +63,14 @@ export function createApp(env: AppEnv, deps: AppDependencies = {}) {
   const newsletterStore =
     deps.newsletterStore ?? createMongooseNewsletterStore()
 
+  app.get('/', (_req, res) => {
+    res.status(200).json({
+      service: 'RAADAIL API',
+      status: 'running',
+      health: '/api/health',
+    })
+  })
+
   app.use('/api/health', createHealthRouter(isDbReady, emailService))
 
   if (deps.enableRateLimiting !== false) {
