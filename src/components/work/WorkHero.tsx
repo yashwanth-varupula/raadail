@@ -34,14 +34,14 @@ export function WorkHero() {
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <AnimatedReveal immediate className="space-y-5 lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#2EAF7D]/45 bg-white/85 px-3.5 py-1 font-display text-xs font-bold tracking-[0.12em] text-[#0B6E4F] uppercase shadow-2xs">
-              <Layers className="h-3.5 w-3.5 text-[#2EAF7D]" aria-hidden="true" />
-              {WORK_HERO_CONTENT.eyebrow}
+            <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-xl border border-[#2EAF7D]/45 bg-white/85 px-3 py-1.5 font-display text-xs leading-snug font-bold tracking-[0.12em] text-[#0B6E4F] uppercase shadow-2xs sm:rounded-full sm:px-3.5 sm:py-1">
+              <Layers className="h-3.5 w-3.5 shrink-0 text-[#2EAF7D]" aria-hidden="true" />
+              <span>{WORK_HERO_CONTENT.eyebrow}</span>
             </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#02353C] sm:text-5xl lg:leading-[1.1]">
+            <h1 className="text-3xl leading-[1.15] font-extrabold tracking-tight text-[#02353C] sm:text-4xl lg:text-5xl lg:leading-[1.1]">
               Turning Ideas Into{' '}
               <span className="bg-gradient-to-r from-[#0B6E4F] via-[#2EAF7D] to-[#065A63] bg-clip-text text-transparent">
                 Digital Solutions.
@@ -80,7 +80,7 @@ export function WorkHero() {
               </div>
 
               <div className="p-5 text-white">
-                <div className="flex items-center justify-between gap-2 border-b border-[#186A75] pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#186A75] pb-3">
                   <span className="font-display text-xs font-bold tracking-wider text-[#3FD0C9] uppercase">
                     Architecture Standards
                   </span>

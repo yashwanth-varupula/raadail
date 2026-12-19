@@ -15,10 +15,10 @@ export function OurStorySection() {
             aria-hidden="true"
             className="h-2 w-full bg-gradient-to-r from-[#02353C] via-[#2EAF7D] to-[#3FD0C9]"
           />
-          <div className="space-y-6 p-8 sm:p-11">
+          <div className="space-y-6 p-5 sm:p-8 lg:p-11">
             <Badge tone="turquoise">{OUR_STORY_CONTENT.eyebrow}</Badge>
 
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#02353C] sm:text-4xl">
+            <h2 className="text-2xl leading-tight font-extrabold tracking-tight text-[#02353C] sm:text-3xl lg:text-4xl">
               {OUR_STORY_CONTENT.title}
             </h2>
 

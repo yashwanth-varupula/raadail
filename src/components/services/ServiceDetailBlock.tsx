@@ -31,7 +31,7 @@ export function ServiceDetailBlock({
       }`}
     >
       <Container>
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Narrative & CTA Column */}
           <AnimatedReveal
             className={`space-y-6 lg:col-span-5 ${
@@ -47,7 +47,7 @@ export function ServiceDetailBlock({
             </div>
 
             <div className="space-y-3">
-              <h2 className="text-3xl font-extrabold tracking-tight text-[#02353C] sm:text-4xl">
+              <h2 className="text-2xl leading-tight font-extrabold tracking-tight text-[#02353C] sm:text-3xl lg:text-4xl">
                 {service.title}
               </h2>
               <p className="font-display text-base font-semibold text-[#0B6E4F]">
@@ -99,7 +99,7 @@ export function ServiceDetailBlock({
                 aria-hidden="true"
                 className="h-1.5 w-full bg-gradient-to-r from-[#02353C] via-[#2EAF7D] to-[#3FD0C9]"
               />
-              <div className="space-y-7 p-7 sm:p-9">
+              <div className="space-y-6 p-5 sm:space-y-7 sm:p-9">
                 <div className="rounded-xl border border-[#145C66] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] p-5 text-white sm:p-6">
                   <div className="flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-[#3FD0C9] uppercase">
                     <Sparkles className="h-3.5 w-3.5 text-[#3FD0C9]" aria-hidden="true" />

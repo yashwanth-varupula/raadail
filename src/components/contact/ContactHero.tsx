@@ -24,13 +24,13 @@ export function ContactHero() {
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <AnimatedReveal immediate className="space-y-5 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 font-display text-xs font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs">
+            <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-xl border border-[#3FD0C9]/50 bg-white/10 px-3 py-1.5 font-display text-xs leading-snug font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs sm:rounded-full sm:px-3.5 sm:py-1">
               {CONTACT_HERO_CONTENT.eyebrow}
             </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+            <h1 className="text-3xl leading-[1.15] font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.1]">
               Let&apos;s Build Something{' '}
               <span className="bg-gradient-to-r from-[#C1F6ED] via-[#3FD0C9] to-[#6EE7B7] bg-clip-text text-transparent">
                 Great Together.
@@ -55,7 +55,7 @@ export function ContactHero() {
           </AnimatedReveal>
 
           <AnimatedReveal immediate delay={0.1} className="lg:col-span-5">
-            <div className="space-y-4 rounded-2xl border border-[#3FD0C9]/45 bg-[#034049]/90 p-6 shadow-[0_20px_50px_-14px_rgba(1,22,26,0.65)] backdrop-blur-xs sm:p-7">
+            <div className="space-y-4 rounded-2xl border border-[#3FD0C9]/45 bg-[#034049]/90 p-5 shadow-[0_20px_50px_-14px_rgba(1,22,26,0.65)] backdrop-blur-xs sm:p-7">
               <div className="border-b border-[#186A75] pb-3.5 font-display text-xs font-bold tracking-wider text-[#3FD0C9] uppercase">
                 Direct Contact Details
               </div>

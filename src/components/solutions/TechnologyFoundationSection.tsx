@@ -28,7 +28,7 @@ export function TechnologyFoundationSection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {TECHNOLOGY_FOUNDATION_CATEGORIES.map((group, index) => {
             const bar = TECH_GROUP_BARS[index % TECH_GROUP_BARS.length]
             return (

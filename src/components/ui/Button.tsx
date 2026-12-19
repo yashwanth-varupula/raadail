@@ -42,9 +42,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 }
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: 'px-3.5 py-2 text-xs',
-  md: 'px-5 py-2.5 text-sm',
-  lg: 'px-6 py-3 text-[15px]',
+  sm: 'min-h-[38px] px-3.5 py-2 text-xs',
+  md: 'min-h-[42px] px-5 py-2.5 text-sm',
+  lg: 'min-h-[44px] px-5 py-3 text-sm sm:px-6 sm:text-[15px]',
 }
 
 /**
@@ -59,7 +59,7 @@ export function Button({
   type = 'button',
   ...props
 }: ButtonProps) {
-  const classes = `inline-flex items-center justify-center gap-2 rounded-[6px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`
+  const classes = `inline-flex max-w-full items-center justify-center gap-2 rounded-[6px] text-center leading-snug transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`
 
   if (to) {
     return (

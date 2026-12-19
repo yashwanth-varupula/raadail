@@ -10,7 +10,7 @@ export function ContactInfoCards() {
   return (
     <section className="border-b border-[#D5E6E1] bg-gradient-to-b from-[#E7F9F4] to-white py-14 sm:py-16">
       <Container>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {/* Email Card */}
           <AnimatedReveal immediate className="h-full">
             <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#CBEBE4] bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)]">

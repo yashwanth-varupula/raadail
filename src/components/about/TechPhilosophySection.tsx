@@ -33,7 +33,7 @@ export function TechPhilosophySection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TECH_PHILOSOPHY_PRINCIPLES.map((item, index) => (
             <AnimatedReveal key={item.id} delay={index * 0.06} className="h-full">
               <div

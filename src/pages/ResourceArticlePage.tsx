@@ -159,7 +159,7 @@ export function ResourceArticlePage() {
             Related Technical Guides
           </h2>
 
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {relatedArticles.map((related) => (
               <article
                 key={related.slug}

@@ -57,7 +57,7 @@ export function WorkCapabilitiesSection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {WORK_CAPABILITIES.map((capability, index) => {
             const grad = CAPABILITY_GRADIENTS[index % CAPABILITY_GRADIENTS.length]
             return (

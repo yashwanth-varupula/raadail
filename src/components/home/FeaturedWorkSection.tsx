@@ -46,7 +46,7 @@ export function FeaturedWorkSection() {
           </AnimatedReveal>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {featured.map((project, index) => (
             <AnimatedReveal key={project.id} delay={index * 0.06} className="h-full">
               <Card
@@ -83,7 +83,7 @@ export function FeaturedWorkSection() {
                     </div>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-[#E8EEEC] pt-4">
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8EEEC] pt-4">
                     <Button to="/our-work" variant="primary" size="sm">
                       Inspect Blueprint
                     </Button>

@@ -74,8 +74,8 @@ export function ServicesDirectoryBar() {
       id="services-overview"
       className="scroll-mt-20 border-b border-[#D5E6E1] bg-[#F4FAF8] py-14 sm:py-18"
     >
-      <Container className="space-y-10">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <Container className="space-y-8 sm:space-y-10">
+        <div className="space-y-6">
           <AnimatedReveal>
             <SectionHeader
               eyebrow="Services Overview"
@@ -87,7 +87,7 @@ export function ServicesDirectoryBar() {
           <div
             role="tablist"
             aria-label="Filter services by category"
-            className="flex flex-wrap gap-2"
+            className="flex w-full flex-wrap items-center gap-2 border-b border-[#D5E6E1] pb-4 sm:gap-2.5"
           >
             {(['All', ...SERVICE_CATEGORIES] as const).map((tab) => {
               const selected = activeCategory === tab
@@ -98,7 +98,7 @@ export function ServicesDirectoryBar() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveCategory(tab)}
-                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                  className={`min-h-[40px] max-w-full rounded-full px-3.5 py-2 text-center text-xs leading-snug font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:px-4 sm:text-sm ${
                     selected
                       ? 'bg-gradient-to-r from-[#02353C] to-[#0B6E4F] text-white shadow-sm'
                       : 'border border-[#DCE8E5] bg-white text-[#475569] hover:border-[#2EAF7D] hover:bg-[#EBF9F6] hover:text-[#02353C]'
@@ -137,7 +137,7 @@ export function ServicesDirectoryBar() {
                 </div>
 
                 <div
-                  className={`grid gap-5 sm:grid-cols-2 ${
+                  className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${
                     items.length >= 4
                       ? 'lg:grid-cols-4'
                       : items.length === 3

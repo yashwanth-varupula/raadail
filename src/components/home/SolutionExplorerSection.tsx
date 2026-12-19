@@ -20,8 +20,8 @@ export function SolutionExplorerSection() {
       <Container>
         <AnimatedReveal>
           <div className="overflow-hidden rounded-2xl border border-[#BCEBE1] bg-gradient-to-br from-[#D8F7F0] via-[#EEFBF8] to-white shadow-[0_18px_48px_-14px_rgba(2,53,60,0.14)]">
-            <div className="grid items-stretch lg:grid-cols-12">
-              <div className="flex flex-col justify-between space-y-6 p-7 sm:p-10 lg:col-span-6 lg:p-12">
+            <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+              <div className="flex min-w-0 flex-col justify-between space-y-6 p-5 sm:p-8 lg:col-span-6 lg:p-12">
                 <div className="space-y-3">
                   <span className="inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.14em] text-[#0B6E4F] uppercase">
                     <span className="h-2 w-2 rounded-full bg-gradient-to-r from-[#2EAF7D] to-[#3FD0C9]" />
@@ -35,13 +35,13 @@ export function SolutionExplorerSection() {
                   </p>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {SOLUTION_EXPLORER_DATA.map((path) => {
                     const isDarkCard = path.accent === 'mint'
                     return (
                       <div
                         key={path.id}
-                        className={`flex flex-col justify-between rounded-xl border p-5 transition-all duration-200 hover:-translate-y-0.5 ${
+                        className={`flex min-w-0 flex-col justify-between rounded-xl border p-5 transition-all duration-200 hover:-translate-y-0.5 ${
                           isDarkCard
                             ? 'border-[#125C65] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] text-white shadow-[0_12px_28px_-10px_rgba(2,53,60,0.45)]'
                             : 'border-[#BCEBE1] bg-white text-[#02353C] shadow-sm'
@@ -49,7 +49,7 @@ export function SolutionExplorerSection() {
                       >
                         <div className="space-y-2.5">
                           <span
-                            className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
+                            className={`inline-block max-w-full rounded-xl px-2.5 py-0.5 text-[10px] leading-snug font-bold tracking-wider uppercase sm:rounded-full ${
                               isDarkCard
                                 ? 'bg-[#3FD0C9]/20 text-[#C1F6ED]'
                                 : 'bg-[#E7F9F4] text-[#0B6E4F]'
@@ -106,7 +106,7 @@ export function SolutionExplorerSection() {
                 </div>
               </div>
 
-              <div className="relative bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] p-5 sm:p-7 lg:col-span-6">
+              <div className="relative min-w-0 bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] p-4 sm:p-7 lg:col-span-6">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[#3FD0C9]/25 blur-3xl"

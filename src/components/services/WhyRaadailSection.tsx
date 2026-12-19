@@ -42,7 +42,7 @@ export function WhyRaadailSection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {WHY_RAADAIL_PILLARS.map((pillar, index) => {
             const Icon = PILLAR_ICONS[index] ?? ShieldCheck
             const accentGrad = PILLAR_ACCENTS[index % PILLAR_ACCENTS.length]
@@ -59,7 +59,7 @@ export function WhyRaadailSection() {
                     aria-hidden="true"
                     className={`h-1.5 w-full bg-gradient-to-r ${accentGrad}`}
                   />
-                  <div className="flex-1 space-y-4 p-7">
+                  <div className="flex-1 space-y-4 p-5 sm:p-7">
                     <div className="flex items-center justify-between gap-3">
                       <span
                         className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-xs ${accentGrad}`}

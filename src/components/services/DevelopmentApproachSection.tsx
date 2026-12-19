@@ -43,7 +43,7 @@ export function DevelopmentApproachSection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {DEVELOPMENT_APPROACH.map((stage, index) => {
             const Icon = STAGE_ICONS[index] ?? Compass
             const isFinalSupport = index === DEVELOPMENT_APPROACH.length - 1

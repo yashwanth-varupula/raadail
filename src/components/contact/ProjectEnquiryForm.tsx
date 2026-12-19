@@ -178,7 +178,7 @@ export function ProjectEnquiryForm() {
       className="scroll-mt-24 border-b border-[#D5E6E1] bg-gradient-to-b from-[#F4FAF8] to-[#EBF9F6] py-16 sm:py-20"
     >
       <Container>
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-start gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Context Column */}
           <AnimatedReveal className="space-y-6 lg:col-span-5">
             <SectionHeader
@@ -235,7 +235,7 @@ export function ProjectEnquiryForm() {
                 aria-hidden="true"
                 className="h-1.5 w-full bg-gradient-to-r from-[#02353C] via-[#2EAF7D] to-[#3FD0C9]"
               />
-              <div className="p-7 sm:p-9">
+              <div className="p-5 sm:p-8 lg:p-9">
               {result ? (
                 <div role="status" className="space-y-6">
                   <div className="flex items-start gap-3.5 rounded-2xl border border-brand-turquoise/45 bg-[#EDF8F3] p-5">
@@ -271,7 +271,7 @@ export function ProjectEnquiryForm() {
                     <div className="font-display text-xs font-semibold tracking-wider text-slate-500 uppercase">
                       Prepared Enquiry Summary
                     </div>
-                    <dl className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <dl className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                       <div>
                         <dt className="text-xs text-slate-500">Full Name</dt>
                         <dd className="font-semibold text-brand-deep-teal">
@@ -332,7 +332,7 @@ export function ProjectEnquiryForm() {
                     />
                   </div>
 
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Full Name */}
                     <div className="space-y-1.5">
                       <label

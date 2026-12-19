@@ -82,7 +82,7 @@ export function IndustryExplorerGrid() {
           />
         </AnimatedReveal>
 
-        <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
           {INDUSTRIES_CATALOG.map((industry, index) => {
             const theme = SECTOR_THEMES[index % SECTOR_THEMES.length]
             return (
@@ -98,7 +98,7 @@ export function IndustryExplorerGrid() {
                     aria-hidden="true"
                     className={`h-1.5 w-full bg-gradient-to-r ${theme.bar}`}
                   />
-                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <span

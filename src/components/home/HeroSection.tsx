@@ -114,20 +114,20 @@ export function HeroSection() {
           }}
         />
 
-        <Container className="relative py-12 sm:py-16 lg:py-20">
-          <AnimatePresence mode="wait">
+        <Container className="relative py-10 sm:py-16 lg:py-20">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={slide.id}
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6 }}
               transition={{ duration: 0.32, ease: 'easeOut' }}
-              className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12"
+              className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12"
             >
-              <div className="space-y-5 lg:col-span-5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#C1F6ED] backdrop-blur-xs">
-                  <Sparkles className="h-3.5 w-3.5 text-[#3FD0C9]" aria-hidden="true" />
-                  {slide.badge}
+              <div className="min-w-0 space-y-5 lg:col-span-5">
+                <span className="inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-xl border border-[#3FD0C9]/50 bg-white/10 px-3 py-1.5 text-xs leading-snug font-semibold tracking-wide text-[#C1F6ED] backdrop-blur-xs sm:rounded-full sm:px-3.5 sm:py-1">
+                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#3FD0C9]" aria-hidden="true" />
+                  <span>{slide.badge}</span>
                 </span>
 
                 <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.12]">
@@ -171,7 +171,7 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="min-w-0 lg:col-span-7">
                 <div className="relative rounded-2xl bg-gradient-to-tr from-[#3FD0C9]/65 via-[#2EAF7D]/45 to-[#C1F6ED]/70 p-1.5 shadow-[0_26px_65px_-16px_rgba(1,22,26,0.65)]">
                   <div className="overflow-hidden rounded-[13px] bg-white">
                     <img

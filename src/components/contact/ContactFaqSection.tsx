@@ -39,7 +39,7 @@ export function ContactFaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-[#02353C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:text-lg"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-display text-base font-bold text-[#02353C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:px-6 sm:py-5 sm:text-lg"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown

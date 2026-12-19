@@ -113,9 +113,9 @@ export function NewsletterSection({ onSubscribe }: NewsletterSectionProps) {
             aria-hidden="true"
             className="h-1.5 w-full bg-gradient-to-r from-[#02353C] via-[#2EAF7D] to-[#3FD0C9]"
           />
-          <div className="p-8 sm:p-10">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="space-y-3 lg:col-span-6">
+          <div className="p-5 sm:p-8 lg:p-10">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="min-w-0 space-y-3 lg:col-span-6">
               <Badge tone="emerald">Business &amp; Tech Updates</Badge>
               <h2 className="text-2xl font-extrabold tracking-tight text-brand-deep-teal sm:text-3xl">
                 Stay Informed on New Guides &amp; Insights

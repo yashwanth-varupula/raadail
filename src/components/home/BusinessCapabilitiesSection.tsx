@@ -73,7 +73,7 @@ export function BusinessCapabilitiesSection() {
               <span className="h-2 w-2 rounded-full bg-[#3FD0C9]" />
               For Business &amp; Operations
             </span>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
               Technology capabilities built for commercial clarity
             </h2>
           </AnimatedReveal>
@@ -88,7 +88,7 @@ export function BusinessCapabilitiesSection() {
           </AnimatedReveal>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {BUSINESS_SOLUTIONS.map((item, index) => (
             <AnimatedReveal
               key={item.id}

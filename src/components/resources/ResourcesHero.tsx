@@ -29,14 +29,14 @@ export function ResourcesHero() {
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <AnimatedReveal immediate className="space-y-5 lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 font-display text-xs font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs">
-              <BookOpen className="h-3.5 w-3.5 text-[#3FD0C9]" aria-hidden="true" />
-              {RESOURCES_HERO_CONTENT.eyebrow}
+            <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-xl border border-[#3FD0C9]/50 bg-white/10 px-3 py-1.5 font-display text-xs leading-snug font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs sm:rounded-full sm:px-3.5 sm:py-1">
+              <BookOpen className="h-3.5 w-3.5 shrink-0 text-[#3FD0C9]" aria-hidden="true" />
+              <span>{RESOURCES_HERO_CONTENT.eyebrow}</span>
             </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+            <h1 className="text-3xl leading-[1.15] font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.1]">
               Insights That Move{' '}
               <span className="bg-gradient-to-r from-[#C1F6ED] via-[#3FD0C9] to-[#6EE7B7] bg-clip-text text-transparent">
                 Technology Forward.
@@ -72,7 +72,7 @@ export function ResourcesHero() {
                 </div>
 
                 <div className="p-5 sm:p-6">
-                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <span className="font-display text-xs font-bold tracking-wider text-[#02353C] uppercase">
                       Knowledge Topics
                     </span>

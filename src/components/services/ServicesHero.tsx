@@ -69,13 +69,13 @@ export function ServicesHero() {
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           <AnimatedReveal immediate className="space-y-5 lg:col-span-6">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#C1F6ED] backdrop-blur-xs">
+            <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-xl border border-[#3FD0C9]/50 bg-white/10 px-3 py-1.5 text-xs leading-snug font-semibold tracking-wide text-[#C1F6ED] backdrop-blur-xs sm:rounded-full sm:px-3.5 sm:py-1">
               {SERVICES_HERO_CONTENT.eyebrow}
             </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.12]">
+            <h1 className="text-3xl leading-[1.15] font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.12]">
               Technology Solutions Built Around{' '}
               <span className="bg-gradient-to-r from-[#C1F6ED] via-[#3FD0C9] to-[#6EE7B7] bg-clip-text text-transparent">
                 Your Business

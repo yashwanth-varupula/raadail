@@ -27,7 +27,7 @@ export function WhatHappensNextSection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {WHAT_HAPPENS_NEXT_STEPS.map((item, index) => {
             const Icon = STEP_ICONS[index] ?? ClipboardCheck
             return (

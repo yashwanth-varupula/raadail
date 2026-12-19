@@ -32,7 +32,7 @@ export function SolutionsExplorerGrid() {
           />
         </AnimatedReveal>
 
-        <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SOLUTIONS_CATALOG.map((solution, index) => {
             const stripe = SOLUTION_STRIPES[index % SOLUTION_STRIPES.length]
             return (

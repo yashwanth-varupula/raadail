@@ -55,7 +55,7 @@ export function CoreValuesSection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {CORE_VALUES.map((value, index) => {
             const grad = VALUE_GRADIENTS[index % VALUE_GRADIENTS.length]
             return (

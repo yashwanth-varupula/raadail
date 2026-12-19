@@ -27,31 +27,31 @@ export function SectionHeader({
 
   return (
     <div
-      className={`flex flex-col gap-3 ${
+      className={`flex min-w-0 max-w-3xl flex-col gap-3 ${
         isCentered
-          ? 'mx-auto max-w-3xl items-center text-center'
-          : 'max-w-3xl items-start'
+          ? 'mx-auto items-center text-center'
+          : 'items-start'
       } ${className}`}
     >
       {eyebrow ? (
         <span
-          className={`inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.14em] uppercase ${
+          className={`inline-flex max-w-full items-center gap-2 font-display text-xs font-bold tracking-[0.14em] uppercase ${
             isDark ? 'text-[#3FD0C9]' : 'text-[#0B6E4F]'
           }`}
         >
           <span
             aria-hidden="true"
-            className={`h-2 w-2 rounded-full ${
+            className={`h-2 w-2 shrink-0 rounded-full ${
               isDark
                 ? 'bg-gradient-to-r from-[#3FD0C9] to-[#C1F6ED]'
                 : 'bg-gradient-to-r from-[#2EAF7D] to-[#3FD0C9]'
             }`}
           />
-          {eyebrow}
+          <span>{eyebrow}</span>
         </span>
       ) : null}
       <h2
-        className={`text-3xl font-bold tracking-tight sm:text-4xl ${
+        className={`text-2xl leading-tight font-bold tracking-tight sm:text-3xl lg:text-4xl ${
           isDark ? 'text-white' : 'text-[#02353C]'
         }`}
       >

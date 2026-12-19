@@ -54,7 +54,7 @@ export function ResourcesSection() {
           </AnimatedReveal>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {SAMPLE_RESOURCES_DATA.map((article, index) => {
             const artworkVariant =
               HOME_ARTWORK_BY_ROUTE.get(article.to) ?? 'transformation'
@@ -75,7 +75,7 @@ export function ResourcesSection() {
                       />
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span
                         className={`rounded-full border px-2.5 py-0.5 font-display font-bold tracking-wider uppercase ${badgeClass}`}
                       >

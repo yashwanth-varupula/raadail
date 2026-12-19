@@ -17,16 +17,16 @@ export function FeaturedArticleCard() {
     >
       <Container>
         <AnimatedReveal>
-          <article className="grid items-stretch overflow-hidden rounded-2xl border border-[#9FE8DC] bg-gradient-to-br from-[#F2FBF9] via-white to-[#EBF9F6] shadow-[0_16px_40px_-14px_rgba(2,53,60,0.14)] lg:grid-cols-12">
-            <div className="lg:col-span-6">
+          <article className="grid grid-cols-1 items-stretch overflow-hidden rounded-2xl border border-[#9FE8DC] bg-gradient-to-br from-[#F2FBF9] via-white to-[#EBF9F6] shadow-[0_16px_40px_-14px_rgba(2,53,60,0.14)] lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-6">
               <ResourcePreviewArtwork
                 variant={FEATURED_ARTICLE.artwork}
                 title={FEATURED_ARTICLE.title}
-                className="h-full min-h-[240px]"
+                className="h-full min-h-[220px] sm:min-h-[240px]"
               />
             </div>
 
-            <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-6 lg:p-10">
+            <div className="flex min-w-0 flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-10">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <Badge tone="teal">

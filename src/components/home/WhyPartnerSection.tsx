@@ -58,7 +58,7 @@ export function WhyPartnerSection() {
           </AnimatedReveal>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {WHY_PARTNER_ITEMS.map((item, index) => {
             const style = PILLAR_STYLES[index % PILLAR_STYLES.length]
             return (

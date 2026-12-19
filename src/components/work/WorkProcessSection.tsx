@@ -41,7 +41,7 @@ export function WorkProcessSection() {
           />
         </AnimatedReveal>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {WORK_PROCESS_STAGES.map((stage, index) => {
             const Icon = PROCESS_ICONS[index] ?? Compass
             return (

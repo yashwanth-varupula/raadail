@@ -26,9 +26,9 @@ export function Footer() {
       />
 
       <Container className="relative py-12 lg:py-16">
-        <div className="grid gap-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Corporate Identity Column */}
-          <div className="space-y-4 lg:col-span-4">
+          <div className="min-w-0 space-y-4 lg:col-span-4">
             <Link
               to="/"
               className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9]"
@@ -59,7 +59,7 @@ export function Footer() {
           </div>
 
           {/* Balanced Directory Columns */}
-          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+          <div className="grid min-w-0 grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading} className="space-y-3">
                 <h3 className="font-display text-[13px] font-bold tracking-wide text-[#3FD0C9] uppercase">

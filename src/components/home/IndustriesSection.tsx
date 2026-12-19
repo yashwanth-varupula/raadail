@@ -122,11 +122,11 @@ export function IndustriesSection() {
           </AnimatedReveal>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           <div
             role="tablist"
             aria-label="Industries served by RAADAIL"
-            className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
+            className="grid min-w-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
           >
             {INDUSTRIES_DATA.map((industry) => {
               const isSelected = industry.id === activeIndustry.id
@@ -169,7 +169,7 @@ export function IndustriesSection() {
             })}
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIndustry.id}
@@ -187,10 +187,10 @@ export function IndustriesSection() {
                     aria-hidden="true"
                     className={`h-1.5 w-full bg-gradient-to-r ${activeAccent.grad}`}
                   />
-                  <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-8">
                     <div className="space-y-6">
-                      <div className="grid items-center gap-6 sm:grid-cols-12">
-                        <div className="space-y-2.5 sm:col-span-7">
+                      <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+                        <div className="min-w-0 space-y-2.5 sm:col-span-7">
                           <span
                             className={`inline-block rounded-full px-3 py-0.5 font-display text-[11px] font-bold tracking-[0.12em] uppercase ${activeAccent.badge}`}
                           >
@@ -204,7 +204,7 @@ export function IndustriesSection() {
                           </p>
                         </div>
 
-                        <div className="overflow-hidden rounded-xl border border-[#CBEBE4] bg-white p-1 shadow-xs sm:col-span-5">
+                        <div className="min-w-0 overflow-hidden rounded-xl border border-[#CBEBE4] bg-white p-1 shadow-xs sm:col-span-5">
                           <img
                             src={RAADAIL_VISUALS.cardIndustries}
                             alt={`${activeIndustry.name} digital workflow visual`}

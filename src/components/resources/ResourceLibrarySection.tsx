@@ -50,7 +50,7 @@ export function ResourceLibrarySection() {
         <div
           role="tablist"
           aria-label="Filter resources by category"
-          className="flex flex-wrap gap-2 border-b border-[#DCE8E5] pb-3.5"
+          className="flex w-full flex-wrap items-center gap-2 border-b border-[#DCE8E5] pb-4 sm:gap-2.5"
         >
           {RESOURCE_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category
@@ -61,7 +61,7 @@ export function ResourceLibrarySection() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 font-display text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:text-sm ${
+                className={`min-h-[40px] max-w-full rounded-full px-3.5 py-2 text-center font-display text-xs leading-snug font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:px-4 sm:text-sm ${
                   isSelected
                     ? 'bg-gradient-to-r from-[#02353C] to-[#0B6E4F] text-white shadow-sm'
                     : 'border border-[#DCE8E5] bg-[#F4FAF8] text-slate-600 hover:border-[#2EAF7D] hover:bg-[#E7F9F4] hover:text-[#02353C]'
@@ -74,7 +74,7 @@ export function ResourceLibrarySection() {
         </div>
 
         {/* Articles Grid */}
-        <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
           {visibleArticles.map((article, index) => {
             const style = ARTICLE_ACCENTS[index % ARTICLE_ACCENTS.length]
             return (
@@ -119,7 +119,7 @@ export function ResourceLibrarySection() {
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4">
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
                         <BookOpen className="h-3.5 w-3.5 text-[#02353C]" aria-hidden="true" />
                         {article.guideLabel}

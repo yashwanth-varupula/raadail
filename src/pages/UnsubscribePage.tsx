@@ -146,7 +146,7 @@ export function UnsubscribePage() {
             className="max-w-3xl space-y-4"
           >
             <Badge tone="dark">Email Preferences • Newsletter Opt-Out</Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="text-3xl leading-[1.15] font-extrabold tracking-tight text-white sm:text-5xl">
               Unsubscribe from Newsletter Updates
             </h1>
             <p className="text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
@@ -161,7 +161,7 @@ export function UnsubscribePage() {
       <section className="bg-[#F5F8F6] py-14 sm:py-20">
         <Container className="max-w-2xl space-y-8">
           {hasTokenParam ? (
-            <Card className="p-7 sm:p-9">
+            <Card className="p-5 sm:p-8 lg:p-9">
               {tokenState.status === 'loading' ? (
                 <div
                   role="status"
@@ -245,8 +245,8 @@ export function UnsubscribePage() {
           ) : null}
 
           {!hasTokenParam || tokenState.status === 'error' ? (
-            <Card className="space-y-6 p-7 sm:p-9">
-              <div className="flex items-start gap-4">
+            <Card className="space-y-6 p-5 sm:p-8 lg:p-9">
+              <div className="flex flex-col items-start gap-4 sm:flex-row">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-mint/80 text-brand-deep-teal">
                   <MailCheck className="h-5 w-5" aria-hidden="true" />
                 </span>

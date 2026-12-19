@@ -117,7 +117,7 @@ export function ServicesSection() {
         <div
           role="tablist"
           aria-label="Filter featured services by category"
-          className="flex flex-wrap items-center gap-2 border-b border-[#D5E6E1] pb-3.5"
+          className="flex w-full flex-wrap items-center gap-2 border-b border-[#D5E6E1] pb-4 sm:gap-2.5"
         >
           {FILTER_TABS.map((tab) => {
             const active = selectedFilter === tab
@@ -128,7 +128,7 @@ export function ServicesSection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelectedFilter(tab)}
-                className={`rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                className={`min-h-[40px] max-w-full rounded-full px-3.5 py-2 text-center text-xs leading-snug font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:px-4 sm:text-sm ${
                   active
                     ? 'bg-gradient-to-r from-[#02353C] to-[#0B6E4F] text-white shadow-sm'
                     : 'border border-[#DCE8E5] bg-white text-[#475569] hover:border-[#2EAF7D] hover:bg-[#EBF9F6] hover:text-[#02353C]'
@@ -142,7 +142,7 @@ export function ServicesSection() {
 
         {/* Image-Led Colour-Accented Card Grid */}
         <div
-          className={`grid gap-5 sm:grid-cols-2 ${
+          className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${
             displayedServices.length === 2
               ? 'lg:grid-cols-2'
               : displayedServices.length === 3

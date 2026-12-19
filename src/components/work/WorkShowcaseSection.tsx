@@ -49,7 +49,7 @@ export function WorkShowcaseSection() {
         <div
           role="tablist"
           aria-label="Filter concept projects by capability"
-          className="flex flex-wrap gap-2 border-b border-[#DCE8E5] pb-3.5"
+          className="flex w-full flex-wrap items-center gap-2 border-b border-[#DCE8E5] pb-4 sm:gap-2.5"
         >
           {WORK_FILTER_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category
@@ -60,7 +60,7 @@ export function WorkShowcaseSection() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full px-4 py-2 font-display text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:text-sm ${
+                className={`min-h-[40px] max-w-full rounded-full px-3.5 py-2 text-center font-display text-xs leading-snug font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:px-4 sm:text-sm ${
                   isSelected
                     ? 'bg-gradient-to-r from-[#02353C] to-[#0B6E4F] text-white shadow-sm'
                     : 'border border-[#DCE8E5] bg-[#F4FAF8] text-slate-600 hover:border-[#2EAF7D] hover:bg-[#E7F9F4] hover:text-[#02353C]'
@@ -83,7 +83,7 @@ export function WorkShowcaseSection() {
                 />
               </div>
 
-              <div className="flex flex-col justify-between p-7 lg:col-span-6 lg:p-9">
+              <div className="flex min-w-0 flex-col justify-between p-5 sm:p-7 lg:col-span-6 lg:p-9">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="rounded-full bg-gradient-to-r from-[#3FD0C9] to-[#2EAF7D] px-3 py-0.5 text-[11px] font-bold text-[#02353C]">
@@ -125,7 +125,7 @@ export function WorkShowcaseSection() {
         ) : null}
 
         {/* Concept Cards Grid */}
-        <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
           {remainingProjects.map((project, index) => {
             const stripe = PROJECT_STRIPES[index % PROJECT_STRIPES.length]
             return (
@@ -144,7 +144,7 @@ export function WorkShowcaseSection() {
                     title={project.title}
                   />
 
-                  <div className="flex flex-1 flex-col justify-between p-6">
+                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="rounded-full border border-[#3FD0C9]/55 bg-[#E7F9F4] px-2.5 py-0.5 text-[11px] font-bold text-[#0B6E4F]">

@@ -36,7 +36,7 @@ export function LegalDocumentLayout({
             className="max-w-3xl space-y-4"
           >
             <Badge tone="dark">{content.eyebrow}</Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+            <h1 className="text-3xl leading-[1.15] font-extrabold tracking-tight text-white sm:text-5xl">
               {content.title}
             </h1>
             <p className="text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
@@ -55,9 +55,9 @@ export function LegalDocumentLayout({
 
       <section className="bg-[#F5F8F6] py-14 sm:py-18">
         <Container>
-          <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
             {/* Sidebar Navigation & Contact Box */}
-            <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
+            <aside className="min-w-0 space-y-6 lg:sticky lg:top-24 lg:col-span-4">
               <Card className="p-6">
                 <div className="flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-brand-emerald uppercase">
                   <FileText className="h-3.5 w-3.5" aria-hidden="true" />
@@ -118,7 +118,7 @@ export function LegalDocumentLayout({
             </aside>
 
             {/* Legal Clauses */}
-            <div className="space-y-6 lg:col-span-8">
+            <div className="min-w-0 space-y-6 lg:col-span-8">
               {content.sections.map((section, index) =>
                 index === 0 ? (
                   <div key={section.id} id={section.id} className="scroll-mt-24">
