@@ -1,16 +1,29 @@
 import { CheckCircle2 } from 'lucide-react'
 import { TECH_PHILOSOPHY_PRINCIPLES } from '../../data/about'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { SectionHeader } from '../ui/SectionHeader'
 
+const PHILOSOPHY_CARD_THEMES = [
+  'border-[#C5E3E6] bg-gradient-to-br from-[#F0F8F9] to-white',
+  'border-[#BBEBD7] bg-gradient-to-br from-[#EEFBF5] to-white',
+  'border-[#BCEAF2] bg-gradient-to-br from-[#EDF9FC] to-white',
+  'border-[#C6E6C4] bg-gradient-to-br from-[#F0FAEE] to-white',
+] as const
+
+const PHILOSOPHY_ICON_GRAD = [
+  'from-[#02353C] to-[#065A63]',
+  'from-[#0B6E4F] to-[#2EAF7D]',
+  'from-[#065A63] to-[#3FD0C9]',
+  'from-[#449342] to-[#2EAF7D]',
+] as const
+
 /**
- * Clean white section explaining RAADAIL's pragmatic engineering philosophy.
+ * Colour-accented section explaining RAADAIL's pragmatic technology choices.
  */
 export function TechPhilosophySection() {
   return (
-    <section className="bg-white py-16 sm:py-20 lg:py-24">
+    <section className="bg-white py-16 sm:py-20">
       <Container className="space-y-12">
         <AnimatedReveal>
           <SectionHeader
@@ -22,18 +35,26 @@ export function TechPhilosophySection() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TECH_PHILOSOPHY_PRINCIPLES.map((item, index) => (
-            <AnimatedReveal key={item.id} delay={index * 0.06}>
-              <Card surface="subtle" className="h-full p-6">
-                <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-lg bg-brand-mint/75 text-brand-green">
+            <AnimatedReveal key={item.id} delay={index * 0.06} className="h-full">
+              <div
+                className={`h-full rounded-2xl border p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] ${
+                  PHILOSOPHY_CARD_THEMES[index % PHILOSOPHY_CARD_THEMES.length]
+                }`}
+              >
+                <div
+                  className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-xs ${
+                    PHILOSOPHY_ICON_GRAD[index % PHILOSOPHY_ICON_GRAD.length]
+                  }`}
+                >
                   <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-brand-deep-teal">
+                <h3 className="text-lg font-bold text-[#02353C]">
                   {item.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">
                   {item.summary}
                 </p>
-              </Card>
+              </div>
             </AnimatedReveal>
           ))}
         </div>

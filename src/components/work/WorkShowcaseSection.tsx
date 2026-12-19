@@ -3,13 +3,20 @@ import { useState } from 'react'
 import { CONCEPT_PROJECTS, WORK_FILTER_CATEGORIES } from '../../data/work'
 import type { WorkCategory } from '../../types/work'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
 import { Container } from '../ui/Container'
 import { SectionHeader } from '../ui/SectionHeader'
 import { ConceptPreviewArtwork } from './ConceptPreviewArtwork'
 
+const PROJECT_STRIPES = [
+  'from-[#02353C] to-[#3FD0C9]',
+  'from-[#0B6E4F] to-[#2EAF7D]',
+  'from-[#449342] to-[#3FD0C9]',
+  'from-[#0E7490] to-[#3FD0C9]',
+  'from-[#0F766E] to-[#2EAF7D]',
+] as const
+
 /**
- * Filterable showcase of clearly labeled concept demonstrations across RAADAIL's core capabilities.
+ * Vibrant filterable showcase of clearly labeled concept demonstrations across RAADAIL's core capabilities.
  */
 export function WorkShowcaseSection() {
   const [selectedCategory, setSelectedCategory] = useState<WorkCategory>('All')
@@ -19,10 +26,15 @@ export function WorkShowcaseSection() {
       ? CONCEPT_PROJECTS
       : CONCEPT_PROJECTS.filter((project) => project.category === selectedCategory)
 
+  const featuredSpotlight =
+    selectedCategory === 'All' ? filteredProjects[0] : null
+  const remainingProjects =
+    selectedCategory === 'All' ? filteredProjects.slice(1) : filteredProjects
+
   return (
     <section
       id="project-showcase"
-      className="scroll-mt-24 border-b border-border-subtle bg-[#F5F8F6] py-16 sm:py-20"
+      className="scroll-mt-24 border-b border-[#D5E6E1] bg-white py-16 sm:py-20"
     >
       <Container className="space-y-10">
         <AnimatedReveal>
@@ -33,11 +45,11 @@ export function WorkShowcaseSection() {
           />
         </AnimatedReveal>
 
-        {/* Category Filter Bar */}
+        {/* Pill Category Filter Bar */}
         <div
           role="tablist"
           aria-label="Filter concept projects by capability"
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-2 border-b border-[#DCE8E5] pb-3.5"
         >
           {WORK_FILTER_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category
@@ -48,10 +60,10 @@ export function WorkShowcaseSection() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise sm:text-sm ${
+                className={`rounded-full px-4 py-2 font-display text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:text-sm ${
                   isSelected
-                    ? 'border-brand-deep-teal bg-brand-deep-teal text-white shadow-xs'
-                    : 'border-border-subtle bg-white text-slate-600 hover:border-brand-turquoise hover:text-brand-deep-teal'
+                    ? 'bg-gradient-to-r from-[#02353C] to-[#0B6E4F] text-white shadow-sm'
+                    : 'border border-[#DCE8E5] bg-[#F4FAF8] text-slate-600 hover:border-[#2EAF7D] hover:bg-[#E7F9F4] hover:text-[#02353C]'
                 }`}
               >
                 {category}
@@ -60,59 +72,120 @@ export function WorkShowcaseSection() {
           })}
         </div>
 
-        {/* Concept Cards Grid */}
-        <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredProjects.map((project, index) => (
-            <AnimatedReveal
-              key={project.id}
-              delay={Math.min(index * 0.05, 0.25)}
-              className="h-full"
-            >
-              <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-turquoise/75 hover:shadow-[var(--shadow-card-hover)]">
+        {/* Featured Lead Spotlight when viewing All */}
+        {featuredSpotlight ? (
+          <AnimatedReveal>
+            <article className="overflow-hidden rounded-2xl border border-[#145C66] bg-gradient-to-br from-[#02353C] via-[#044750] to-[#0B6E4F] text-white shadow-[0_18px_46px_-14px_rgba(2,53,60,0.38)] lg:grid lg:grid-cols-12">
+              <div className="lg:col-span-6">
                 <ConceptPreviewArtwork
-                  variant={project.previewVariant}
-                  title={project.title}
+                  variant={featuredSpotlight.previewVariant}
+                  title={featuredSpotlight.title}
                 />
+              </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div className="space-y-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge tone="mint">{project.category}</Badge>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-surface-subtle px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-                        <Layers className="h-3 w-3 text-brand-deep-teal" aria-hidden="true" />
-                        {project.label}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h2 className="text-lg font-bold leading-snug text-brand-deep-teal">
-                        {project.title}
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        {project.description}
-                      </p>
-                    </div>
+              <div className="flex flex-col justify-between p-7 lg:col-span-6 lg:p-9">
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-gradient-to-r from-[#3FD0C9] to-[#2EAF7D] px-3 py-0.5 text-[11px] font-bold text-[#02353C]">
+                      {featuredSpotlight.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#3FD0C9]/45 bg-white/10 px-3 py-0.5 text-[11px] font-medium text-[#C1F6ED]">
+                      <Layers className="h-3 w-3 text-[#3FD0C9]" aria-hidden="true" />
+                      {featuredSpotlight.label}
+                    </span>
                   </div>
 
-                  <div className="mt-6 space-y-3 border-t border-border-subtle pt-4">
-                    <div className="text-xs font-semibold text-brand-emerald">
-                      {project.architectureHighlight}
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="rounded-md border border-border-subtle bg-surface-subtle px-2 py-0.5 text-[11px] font-semibold text-brand-deep-teal"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                  <h2 className="text-2xl font-bold leading-snug text-white sm:text-3xl">
+                    {featuredSpotlight.title}
+                  </h2>
+
+                  <p className="text-sm leading-relaxed text-[#D8F3EE] sm:text-base">
+                    {featuredSpotlight.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-3 border-t border-[#186A75] pt-5">
+                  <div className="text-xs font-semibold text-[#3FD0C9]">
+                    {featuredSpotlight.architectureHighlight}
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {featuredSpotlight.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-[#3FD0C9]/35 bg-[#02353C]/70 px-2.5 py-1 text-[11px] font-semibold text-[#C1F6ED]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              </article>
-            </AnimatedReveal>
-          ))}
+              </div>
+            </article>
+          </AnimatedReveal>
+        ) : null}
+
+        {/* Concept Cards Grid */}
+        <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {remainingProjects.map((project, index) => {
+            const stripe = PROJECT_STRIPES[index % PROJECT_STRIPES.length]
+            return (
+              <AnimatedReveal
+                key={project.id}
+                delay={Math.min(index * 0.05, 0.25)}
+                className="h-full"
+              >
+                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#CBEBE4] bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:border-[#2EAF7D] hover:shadow-[var(--shadow-card-hover)]">
+                  <div
+                    aria-hidden="true"
+                    className={`h-1.5 w-full bg-gradient-to-r ${stripe}`}
+                  />
+                  <ConceptPreviewArtwork
+                    variant={project.previewVariant}
+                    title={project.title}
+                  />
+
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-full border border-[#3FD0C9]/55 bg-[#E7F9F4] px-2.5 py-0.5 text-[11px] font-bold text-[#0B6E4F]">
+                          {project.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#DCE8E5] bg-[#F4FAF8] px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                          <Layers className="h-3 w-3 text-[#02353C]" aria-hidden="true" />
+                          {project.label}
+                        </span>
+                      </div>
+
+                      <div>
+                        <h2 className="text-lg font-bold leading-snug text-[#02353C]">
+                          {project.title}
+                        </h2>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                          {project.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 space-y-3 border-t border-slate-100 pt-4">
+                      <div className="text-xs font-semibold text-[#0B6E4F]">
+                        {project.architectureHighlight}
+                      </div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-md border border-[#DCE8E5] bg-[#F4FAF8] px-2 py-0.5 text-[11px] font-semibold text-[#02353C]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </AnimatedReveal>
+            )
+          })}
         </div>
       </Container>
     </section>

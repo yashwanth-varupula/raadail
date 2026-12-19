@@ -1,32 +1,37 @@
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { RAADAIL_VISUALS } from '../../assets/visuals'
 import { ABOUT_HERO_CONTENT } from '../../data/about'
 import { COMPANY_INFO } from '../../data/site'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 
 /**
- * Corporate Deep Teal hero for RAADAIL's About Us page.
+ * Rich Deep-Teal to Lagoon gradient split hero for RAADAIL's About Us page.
  */
 export function AboutHero() {
   return (
-    <section className="relative overflow-hidden border-b border-border-teal bg-brand-deep-teal py-16 text-[#F5F8F6] sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] py-14 text-white sm:py-18 lg:py-22">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(8,223,156,0.16),transparent_48%),radial-gradient(circle_at_12%_86%,rgba(11,33,25,0.9),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_20%,rgba(63,208,201,0.3),transparent_48%),radial-gradient(circle_at_12%_88%,rgba(68,147,66,0.24),transparent_46%)]"
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <AnimatedReveal className="space-y-6 lg:col-span-7">
-            <Badge tone="dark">{ABOUT_HERO_CONTENT.eyebrow}</Badge>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <AnimatedReveal immediate className="space-y-5 lg:col-span-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 font-display text-xs font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs">
+              {ABOUT_HERO_CONTENT.eyebrow}
+            </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-5xl lg:leading-[1.12]">
-              {ABOUT_HERO_CONTENT.headline}
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+              Technology With Purpose.{' '}
+              <span className="bg-gradient-to-r from-[#C1F6ED] via-[#3FD0C9] to-[#6EE7B7] bg-clip-text text-transparent">
+                Innovation With Direction.
+              </span>
             </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
               {ABOUT_HERO_CONTENT.description}
             </p>
 
@@ -45,54 +50,25 @@ export function AboutHero() {
             </div>
           </AnimatedReveal>
 
-          <AnimatedReveal delay={0.12} className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-border-teal bg-surface-teal-elevated/90 p-6 shadow-2xl backdrop-blur-sm sm:p-7">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 360 190"
-                fill="none"
-                className="mb-5 w-full rounded-xl border border-border-teal bg-brand-deep-teal/80"
-              >
-                <defs>
-                  <linearGradient id="about-arc" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#08DF9C" stopOpacity="0.7" />
-                    <stop offset="100%" stopColor="#0B6E4F" stopOpacity="0.25" />
-                  </linearGradient>
-                </defs>
-                <circle
-                  cx="180"
-                  cy="95"
-                  r="64"
-                  stroke="url(#about-arc)"
-                  strokeWidth="1.5"
-                  strokeDasharray="4 6"
+          <AnimatedReveal immediate delay={0.1} className="lg:col-span-6">
+            <div className="overflow-hidden rounded-2xl border border-[#3FD0C9]/45 bg-[#034049] p-1.5 shadow-[0_24px_60px_-16px_rgba(1,22,26,0.65)]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-white">
+                <img
+                  src={RAADAIL_VISUALS.cardAiConsulting}
+                  alt="RAADAIL collaborative IT advisory and digital transformation studio"
+                  className="h-full w-full object-cover"
                 />
-                <circle
-                  cx="180"
-                  cy="95"
-                  r="36"
-                  stroke="#08DF9C"
-                  strokeOpacity="0.45"
-                  strokeWidth="1.5"
-                />
-                <circle cx="180" cy="95" r="9" fill="#08DF9C" />
-                <circle cx="116" cy="95" r="5" fill="#0B6E4F" />
-                <circle cx="244" cy="95" r="5" fill="#C1F6ED" />
-                <circle cx="180" cy="31" r="4" fill="#C1F6ED" />
-                <circle cx="180" cy="159" r="4" fill="#0B6E4F" />
-              </svg>
+              </div>
 
-              <div className="space-y-2">
-                <div className="font-display text-sm font-bold text-[#F5F8F6]">
-                  {COMPANY_INFO.fullName}
-                </div>
-                <p className="text-xs leading-relaxed text-[#A7B5AE]">
-                  Transforming Ideas Into Impact through practical software, cloud,
-                  automation, and digital business solutions.
-                </p>
-                <div className="flex items-center gap-2 pt-2 text-xs font-medium text-brand-turquoise">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{COMPANY_INFO.location}</span>
+              <div className="p-5 sm:p-6">
+                <div className="space-y-1.5">
+                  <div className="font-display text-base font-bold text-white">
+                    {COMPANY_INFO.fullName}
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#D5F3ED]/90">
+                    Transforming Ideas Into Impact through practical software,
+                    cloud, automation, and digital business solutions.
+                  </p>
                 </div>
               </div>
             </div>

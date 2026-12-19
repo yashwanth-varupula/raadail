@@ -29,7 +29,7 @@ export function IndustriesPage() {
       <TechnologyCapabilitiesSection />
       <CtaBand
         headline="Let's Build Solutions for Your Industry"
-        description="Share your operational workflows and technical objectives with our Visakhapatnam team. We will scope a practical digital solution tailored to your sector."
+        description="Share your operational workflows and technical objectives with our team. We will scope a practical digital solution tailored to your sector."
         ctaLabel="Discuss Your Project"
       />
     </PageShell>

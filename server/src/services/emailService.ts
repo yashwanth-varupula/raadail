@@ -194,7 +194,7 @@ function renderCustomerAckTemplate(payload: EnquiryEmailPayload): {
             We have received your project enquiry for <strong>${safeService}</strong> (Enquiry ID: <code>${safeId}</code>).
           </p>
           <p style="margin:0 0 16px;font-size:14px;line-height:1.6;color:#334155;">
-            Our engineering team in Visakhapatnam will review your requirements and follow up via your preferred contact method to schedule an initial discovery discussion.
+            Our engineering team will review your requirements and follow up via your preferred contact method to schedule an initial discovery discussion.
           </p>
           <div style="background:#EDF4F0;border-left:4px solid #08DF9C;padding:14px 16px;border-radius:6px;font-size:13px;color:#050B09;">
             Need to share additional files or updates? Reply directly to <a href="mailto:contact@raadail.com" style="color:#0B6E4F;font-weight:600;">contact@raadail.com</a>.
@@ -203,7 +203,7 @@ function renderCustomerAckTemplate(payload: EnquiryEmailPayload): {
       </tr>
       <tr>
         <td style="background:#0B2119;padding:16px 28px;font-size:12px;color:#A7B5AE;">
-          RAADAIL – IT Services &amp; Business Solutions • Visakhapatnam, Andhra Pradesh, India
+          RAADAIL – IT Services &amp; Business Solutions &bull; Transforming Ideas Into Impact.
         </td>
       </tr>
     </table>
@@ -215,7 +215,7 @@ function renderCustomerAckTemplate(payload: EnquiryEmailPayload): {
     '',
     `Hello ${payload.fullName},`,
     `We have received your project enquiry for ${payload.service} (Enquiry ID: ${payload.id}).`,
-    `Our engineering team in Visakhapatnam will review your notes and follow up shortly.`,
+    `Our engineering team will review your notes and follow up shortly.`,
     '',
     `You can reach us directly at contact@raadail.com.`,
   ].join('\n')
@@ -278,7 +278,7 @@ function renderTeamAlertTemplate(payload: EnquiryEmailPayload): {
       </tr>
       <tr>
         <td style="background:#0B2119;padding:14px 24px;font-size:12px;color:#A7B5AE;">
-          RAADAIL – IT Services &amp; Business Solutions • Visakhapatnam, Andhra Pradesh, India
+          RAADAIL – IT Services &amp; Business Solutions &bull; Transforming Ideas Into Impact.
         </td>
       </tr>
     </table>
@@ -337,7 +337,7 @@ function renderNewsletterTemplate(
       </tr>
       <tr>
         <td style="background:#0B2119;padding:14px 26px;font-size:12px;color:#A7B5AE;">
-          RAADAIL – IT Services &amp; Business Solutions • Visakhapatnam, Andhra Pradesh, India
+          RAADAIL – IT Services &amp; Business Solutions &bull; Transforming Ideas Into Impact.
         </td>
       </tr>
     </table>
@@ -400,7 +400,7 @@ function renderNewsletterCampaignTemplate(
       </tr>
       <tr>
         <td style="background:#0B2119;padding:14px 26px;font-size:12px;color:#A7B5AE;">
-          RAADAIL – IT Services &amp; Business Solutions • Visakhapatnam, Andhra Pradesh, India
+          RAADAIL – IT Services &amp; Business Solutions &bull; Transforming Ideas Into Impact.
         </td>
       </tr>
     </table>

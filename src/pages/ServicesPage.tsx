@@ -14,7 +14,7 @@ import { usePageMetadata } from '../hooks/usePageMetadata'
 export function ServicesPage() {
   usePageMetadata(
     'Services | RAADAIL – IT Services & Business Solutions',
-    'Explore business-aligned IT services from RAADAIL in Visakhapatnam, India: software, web, mobile, e-commerce, cloud computing, DevOps & automation, AI automation, IT consulting, and UI/UX design.',
+    'Explore business-aligned IT services from RAADAIL: software, web, mobile, e-commerce, cloud computing, DevOps & automation, AI automation, IT consulting, and UI/UX design.',
   )
   return (
     <PageShell>
@@ -31,7 +31,7 @@ export function ServicesPage() {
       <WhyRaadailSection />
       <CtaBand
         headline="Have an Idea? Let's Build It Together."
-        description="Tell us what you want to launch, automate, or modernize. Our Visakhapatnam team will review your requirements and map out a practical path forward."
+        description="Tell us what you want to launch, automate, or modernize. Our team will review your requirements and map out a practical path forward."
         ctaLabel="Start a Project"
       />
     </PageShell>

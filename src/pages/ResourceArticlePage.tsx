@@ -34,11 +34,15 @@ export function ResourceArticlePage() {
   return (
     <PageShell>
       {/* Article Header */}
-      <section className="border-b border-border-teal bg-brand-deep-teal py-12 text-[#F5F8F6] sm:py-16">
-        <Container className="max-w-4xl space-y-6">
+      <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] py-12 text-white sm:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_20%,rgba(63,208,201,0.28),transparent_48%)]"
+        />
+        <Container className="relative max-w-4xl space-y-6">
           <Link
             to="/resources"
-            className="inline-flex items-center gap-2 rounded-md text-sm font-medium text-brand-mint transition-colors hover:text-brand-turquoise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise"
+            className="inline-flex items-center gap-2 rounded-md text-sm font-semibold text-[#C1F6ED] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back to Resources</span>
@@ -46,21 +50,21 @@ export function ResourceArticlePage() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <Badge tone="dark">{article.category}</Badge>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#17382B] bg-[#0B2119] px-3 py-1 text-xs font-medium text-brand-mint">
-              <BookOpen className="h-3.5 w-3.5 text-brand-turquoise" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#3FD0C9]/45 bg-white/10 px-3 py-1 text-xs font-semibold text-[#C1F6ED]">
+              <BookOpen className="h-3.5 w-3.5 text-[#3FD0C9]" aria-hidden="true" />
               {article.guideLabel}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A7B5AE]">
-              <Clock className="h-3.5 w-3.5 text-brand-turquoise" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5F3ED]">
+              <Clock className="h-3.5 w-3.5 text-[#3FD0C9]" aria-hidden="true" />
               {article.readingTime}
             </span>
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-4xl lg:text-5xl lg:leading-[1.15]">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl lg:leading-[1.15]">
             {article.title}
           </h1>
 
-          <p className="text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+          <p className="text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
             {article.shortDescription}
           </p>
         </Container>
@@ -69,7 +73,7 @@ export function ResourceArticlePage() {
       {/* Article Body */}
       <article className="bg-white py-12 sm:py-16">
         <Container className="max-w-3xl space-y-10">
-          <div className="overflow-hidden rounded-2xl border border-border-subtle shadow-[var(--shadow-card)]">
+          <div className="overflow-hidden rounded-xl border border-slate-200 shadow-[0_6px_20px_rgba(2,53,60,0.06)]">
             <ResourcePreviewArtwork
               variant={article.artwork}
               title={article.title}
@@ -116,8 +120,8 @@ export function ResourceArticlePage() {
           </div>
 
           {/* Key Takeaways */}
-          <aside className="rounded-2xl border border-brand-turquoise/45 bg-gradient-to-br from-[#F2FBF7] to-[#F5F8F6] p-6 sm:p-8">
-            <h2 className="font-display text-lg font-bold text-brand-deep-teal">
+          <aside className="rounded-2xl border border-[#9FE8DC] bg-gradient-to-br from-[#DDF8F2] via-[#EBF9F6] to-white p-6 sm:p-8">
+            <h2 className="font-display text-lg font-bold text-[#02353C]">
               Key Takeaways
             </h2>
             <ul className="mt-4 space-y-3">
@@ -159,7 +163,7 @@ export function ResourceArticlePage() {
             {relatedArticles.map((related) => (
               <article
                 key={related.slug}
-                className="group flex flex-col justify-between rounded-2xl border border-border-subtle bg-white p-6 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-turquoise/75"
+                className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-[0_2px_10px_rgba(2,53,60,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2EAF7D]/60"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">

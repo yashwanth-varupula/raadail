@@ -7,7 +7,7 @@ import type {
 } from '../types/home'
 
 export const HERO_CONTENT = {
-  eyebrow: 'Visakhapatnam, Andhra Pradesh • IT Services & Business Solutions',
+  eyebrow: 'IT Services & Business Solutions • Transforming Ideas Into Impact.',
   headline: 'Technology That Moves Your Business Forward',
   description:
     'We partner with businesses to deliver software development, web and mobile applications, cloud computing, DevOps & automation, UI/UX design, e-commerce, and IT consulting that solve real operational challenges and drive growth.',
@@ -184,9 +184,9 @@ export const WHY_PARTNER_ITEMS: WhyPartnerItem[] = [
   {
     id: 'transparent',
     title: 'Direct, Honest Collaboration',
-    highlight: 'Visakhapatnam Hub',
+    highlight: 'Direct Partnership',
     description:
-      'Work directly with our team in Visakhapatnam through structured milestones, clear communication, and realistic delivery expectations.',
+      'Work directly with our engineering and advisory team through structured milestones, clear communication, and realistic delivery expectations.',
   },
 ]
 

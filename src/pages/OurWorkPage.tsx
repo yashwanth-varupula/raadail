@@ -22,7 +22,7 @@ export function OurWorkPage() {
       <WorkProcessSection />
       <CtaBand
         headline="Have an Idea Worth Building?"
-        description="Transforming Ideas Into Impact—share your business challenge or solution concept with our Visakhapatnam team."
+        description="Transforming Ideas Into Impact—share your business challenge or solution concept with our team."
         ctaLabel="Start a Conversation"
       />
     </PageShell>

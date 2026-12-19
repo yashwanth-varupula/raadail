@@ -5,7 +5,7 @@ import type {
 } from '../types/solutions'
 
 export const SOLUTIONS_HERO_CONTENT = {
-  eyebrow: 'RAADAIL Business & Enterprise Solutions • Visakhapatnam, Andhra Pradesh',
+  eyebrow: 'RAADAIL Business & Enterprise Solutions',
   headline: 'Solutions That Turn Technology Into Business Value',
   description:
     'From enterprise platforms and business process automation to system integrations and digital transformation, we deliver practical IT and business solutions that improve operational efficiency.',

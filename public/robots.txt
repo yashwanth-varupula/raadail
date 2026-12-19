@@ -1,3 +1,5 @@
-# Update Sitemap URL once the confirmed production domain is active.
 User-agent: *
 Allow: /
+Disallow: /unsubscribe
+
+Sitemap: https://raadail.com/sitemap.xml

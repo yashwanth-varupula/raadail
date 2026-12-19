@@ -31,7 +31,7 @@ export function SolutionsPage() {
       <TechnologyFoundationSection />
       <CtaBand
         headline="Let's Find the Right Solution for Your Business."
-        description="Discuss your operational challenges, workflow bottlenecks, or growth goals with our Visakhapatnam team. We will help map out a clear, practical technology solution."
+        description="Discuss your operational challenges, workflow bottlenecks, or growth goals with our team. We will help map out a clear, practical technology solution."
         ctaLabel="Talk to Our Team"
       />
     </PageShell>

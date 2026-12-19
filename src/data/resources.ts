@@ -283,7 +283,7 @@ export const RESOURCE_LIBRARY_ARTICLES: ResourceArticle[] = [
           'A strong digital presence goes beyond static brochure pages. Connecting contact inquiries, service selectors, or client portals directly to structured internal workflows ensures every prospect receives a timely, organized response.',
         ],
         bullets: [
-          'State services, capabilities, and location transparently without clutter',
+          'State services, capabilities, and contact channels transparently without clutter',
           'Design mobile layouts with the same care as desktop views',
           'Provide clear, low-friction paths from exploration to direct conversation',
         ],

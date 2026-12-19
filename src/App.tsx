@@ -52,7 +52,7 @@ function RouteLoadingFallback() {
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-screen items-center justify-center bg-[#050B09] text-sm font-medium text-[#A7B5AE]"
+      className="flex min-h-screen items-center justify-center bg-white text-sm font-medium text-[#02353C]"
     >
       <span>Loading RAADAIL...</span>
     </div>

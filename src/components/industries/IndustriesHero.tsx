@@ -1,13 +1,14 @@
 import { ArrowDown, ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { RAADAIL_VISUALS } from '../../assets/visuals'
 import { INDUSTRIES_CATALOG, INDUSTRIES_HERO_CONTENT } from '../../data/industries'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 import { IndustryIcon } from './IndustryIcon'
 
 /**
- * Azure-inspired Deep Teal hero for RAADAIL's Industries page.
+ * Vibrant Deep-Teal to Emerald gradient hero with sector overview card for RAADAIL's Industries page.
  */
 export function IndustriesHero() {
   function scrollToExplorer() {
@@ -20,22 +21,27 @@ export function IndustriesHero() {
   }
 
   return (
-    <section className="relative overflow-hidden border-b border-border-teal bg-brand-deep-teal py-16 text-[#F5F8F6] sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#044A53] to-[#0B6E4F] py-14 text-white sm:py-18 lg:py-22">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(8,223,156,0.16),transparent_48%),radial-gradient(circle_at_14%_86%,rgba(11,33,25,0.9),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_20%,rgba(63,208,201,0.3),transparent_48%),radial-gradient(circle_at_12%_88%,rgba(68,147,66,0.24),transparent_46%)]"
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <AnimatedReveal className="space-y-6 lg:col-span-6">
-            <Badge tone="dark">{INDUSTRIES_HERO_CONTENT.eyebrow}</Badge>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <AnimatedReveal immediate className="space-y-5 lg:col-span-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 font-display text-xs font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs">
+              {INDUSTRIES_HERO_CONTENT.eyebrow}
+            </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-5xl lg:leading-[1.12]">
-              {INDUSTRIES_HERO_CONTENT.headline}
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+              Technology Solutions for{' '}
+              <span className="bg-gradient-to-r from-[#C1F6ED] via-[#3FD0C9] to-[#6EE7B7] bg-clip-text text-transparent">
+                Every Industry
+              </span>
             </h1>
 
-            <p className="max-w-xl text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
               {INDUSTRIES_HERO_CONTENT.description}
             </p>
 
@@ -60,32 +66,44 @@ export function IndustriesHero() {
             </div>
           </AnimatedReveal>
 
-          <AnimatedReveal delay={0.12} className="lg:col-span-6">
-            <div className="rounded-2xl border border-border-teal bg-surface-teal-elevated/90 p-5 shadow-2xl backdrop-blur-sm sm:p-6">
-              <div className="mb-4 flex items-center justify-between border-b border-border-teal pb-3">
-                <span className="font-display text-xs font-semibold tracking-wider text-brand-turquoise uppercase">
-                  Nine Industry Domains
-                </span>
-                <span className="text-xs text-[#A7B5AE]">
-                  Domain-Aligned Software
-                </span>
-              </div>
+          <AnimatedReveal immediate delay={0.1} className="lg:col-span-6">
+            <div className="rounded-2xl bg-gradient-to-tr from-[#3FD0C9]/65 via-[#2EAF7D]/45 to-[#C1F6ED]/70 p-1.5 shadow-[0_24px_60px_-16px_rgba(1,22,26,0.65)]">
+              <div className="overflow-hidden rounded-[13px] bg-white">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EBF9F6]">
+                  <img
+                    src={RAADAIL_VISUALS.cardIndustries}
+                    alt="Industry-aligned digital systems spanning finance, healthcare, education, manufacturing, and retail"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
 
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                {INDUSTRIES_CATALOG.map((industry) => (
-                  <a
-                    key={industry.id}
-                    href={`#${industry.id}`}
-                    className="group flex items-center gap-2.5 rounded-xl border border-border-teal bg-brand-deep-teal/75 px-3 py-2.5 transition-colors hover:border-brand-turquoise/70 hover:bg-brand-deep-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise"
-                  >
-                    <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface-teal-elevated text-brand-turquoise">
-                      <IndustryIcon icon={industry.icon} className="h-4 w-4" />
+                <div className="p-5 sm:p-6">
+                  <div className="mb-3.5 flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <span className="font-display text-xs font-bold tracking-wider text-[#02353C] uppercase">
+                      Nine Industry Domains
                     </span>
-                    <span className="min-w-0 font-display text-xs leading-tight font-semibold text-[#F5F8F6] group-hover:text-brand-turquoise">
-                      {industry.shortLabel}
+                    <span className="rounded-full bg-[#EBF9F6] px-2.5 py-0.5 text-xs font-semibold text-[#0B6E4F]">
+                      Domain-Aligned Software
                     </span>
-                  </a>
-                ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    {INDUSTRIES_CATALOG.map((industry) => (
+                      <Link
+                        key={industry.id}
+                        to={`#${industry.id}`}
+                        className="group flex items-center gap-2 rounded-lg border border-[#DCE8E5] bg-[#F4FAF8] px-2.5 py-2 transition-colors hover:border-[#2EAF7D] hover:bg-[#E7F9F4] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#02353C]"
+                      >
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-gradient-to-br from-[#02353C] to-[#0B6E4F] text-white shadow-2xs">
+                          <IndustryIcon icon={industry.icon} className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="min-w-0 font-display text-xs leading-tight font-semibold text-[#02353C]">
+                          {industry.shortLabel}
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </AnimatedReveal>

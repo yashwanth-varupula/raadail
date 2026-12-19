@@ -9,7 +9,7 @@ export const WORK_HERO_CONTENT = {
   eyebrow: 'Our Work • Transforming Ideas Into Impact.',
   headline: 'Turning Ideas Into Digital Solutions.',
   description:
-    'Explore reference blueprints and concept demonstrations illustrating how RAADAIL – IT Services & Business Solutions designs dependable web, mobile, automation, cloud, and business software platforms from Visakhapatnam, Andhra Pradesh.',
+    'Explore reference blueprints and concept demonstrations illustrating how RAADAIL – IT Services & Business Solutions designs dependable web, mobile, automation, cloud, and business software platforms.',
   primaryCta: { label: 'Discuss Your Project', to: '/contact' },
   secondaryCta: { label: 'View Concept Showcase', targetId: 'project-showcase' },
 } as const

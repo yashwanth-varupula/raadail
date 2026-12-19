@@ -106,9 +106,14 @@ export function NewsletterSection({ onSubscribe }: NewsletterSectionProps) {
   }
 
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-gradient-to-b from-[#F4FAF8] to-[#E7F9F4] py-16 sm:py-20">
       <Container>
-        <AnimatedReveal className="mx-auto max-w-4xl rounded-3xl border border-brand-turquoise/45 bg-gradient-to-br from-[#F2FBF7] via-[#E6F8F1] to-[#F5F8F6] p-8 shadow-[var(--shadow-card)] sm:p-10">
+        <AnimatedReveal className="mx-auto max-w-4xl overflow-hidden rounded-2xl border border-[#9FE8DC] bg-gradient-to-br from-[#DDF8F2] via-[#EFFBF8] to-white shadow-[0_14px_38px_-14px_rgba(2,53,60,0.14)]">
+          <div
+            aria-hidden="true"
+            className="h-1.5 w-full bg-gradient-to-r from-[#02353C] via-[#2EAF7D] to-[#3FD0C9]"
+          />
+          <div className="p-8 sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-6">
               <Badge tone="emerald">Business &amp; Tech Updates</Badge>
@@ -272,6 +277,7 @@ export function NewsletterSection({ onSubscribe }: NewsletterSectionProps) {
                 )}
               </form>
             </div>
+          </div>
           </div>
         </AnimatedReveal>
       </Container>

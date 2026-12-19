@@ -1,13 +1,12 @@
-import { ArrowDown, Mail, MapPin } from 'lucide-react'
+import { ArrowDown, Briefcase, Mail } from 'lucide-react'
 import { CONTACT_HERO_CONTENT } from '../../data/contact'
 import { COMPANY_INFO } from '../../data/site'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 
 /**
- * Deep Teal enterprise hero section for RAADAIL's Contact Us page.
+ * Rich Deep-Teal to Lagoon gradient hero section for RAADAIL's Contact Us page.
  */
 export function ContactHero() {
   function scrollToForm() {
@@ -18,51 +17,61 @@ export function ContactHero() {
   }
 
   return (
-    <section className="relative overflow-hidden border-b border-border-teal bg-brand-deep-teal py-16 text-[#F5F8F6] sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] py-14 text-white sm:py-18 lg:py-22">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(8,223,156,0.16),transparent_48%),radial-gradient(circle_at_12%_86%,rgba(11,33,25,0.9),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_20%,rgba(63,208,201,0.3),transparent_48%),radial-gradient(circle_at_12%_88%,rgba(68,147,66,0.24),transparent_46%)]"
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <AnimatedReveal className="space-y-6 lg:col-span-7">
-            <Badge tone="dark">{CONTACT_HERO_CONTENT.eyebrow}</Badge>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <AnimatedReveal immediate className="space-y-5 lg:col-span-7">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 font-display text-xs font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs">
+              {CONTACT_HERO_CONTENT.eyebrow}
+            </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-5xl lg:leading-[1.12]">
-              {CONTACT_HERO_CONTENT.headline}
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+              Let&apos;s Build Something{' '}
+              <span className="bg-gradient-to-r from-[#C1F6ED] via-[#3FD0C9] to-[#6EE7B7] bg-clip-text text-transparent">
+                Great Together.
+              </span>
             </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
               {CONTACT_HERO_CONTENT.description}
             </p>
 
             <div className="pt-2">
-              <Button type="button" onClick={scrollToForm} variant="onDark" size="lg">
+              <Button
+                type="button"
+                onClick={scrollToForm}
+                variant="onDark"
+                size="lg"
+              >
                 {CONTACT_HERO_CONTENT.ctaLabel}
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
           </AnimatedReveal>
 
-          <AnimatedReveal delay={0.12} className="lg:col-span-5">
-            <div className="space-y-4 rounded-2xl border border-border-teal bg-surface-teal-elevated/90 p-6 shadow-2xl backdrop-blur-sm sm:p-7">
-              <div className="border-b border-border-teal pb-3.5 font-display text-xs font-semibold tracking-wider text-brand-turquoise uppercase">
+          <AnimatedReveal immediate delay={0.1} className="lg:col-span-5">
+            <div className="space-y-4 rounded-2xl border border-[#3FD0C9]/45 bg-[#034049]/90 p-6 shadow-[0_20px_50px_-14px_rgba(1,22,26,0.65)] backdrop-blur-xs sm:p-7">
+              <div className="border-b border-[#186A75] pb-3.5 font-display text-xs font-bold tracking-wider text-[#3FD0C9] uppercase">
                 Direct Contact Details
               </div>
 
               <div className="space-y-4 text-sm">
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-deep-teal text-brand-turquoise">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#3FD0C9] to-[#2EAF7D] text-[#02353C]">
                     <Mail className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <div className="text-xs font-medium text-[#A7B5AE]">
+                    <div className="text-xs font-medium text-[#C1F6ED]/80">
                       Email
                     </div>
                     <a
                       href={`mailto:${COMPANY_INFO.email}`}
-                      className="font-semibold text-[#F5F8F6] transition-colors hover:text-brand-turquoise focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise"
+                      className="font-semibold text-white transition-colors hover:text-[#3FD0C9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9]"
                     >
                       {COMPANY_INFO.email}
                     </a>
@@ -70,15 +79,15 @@ export function ContactHero() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-deep-teal text-brand-turquoise">
-                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#3FD0C9] to-[#2EAF7D] text-[#02353C]">
+                    <Briefcase className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div>
-                    <div className="text-xs font-medium text-[#A7B5AE]">
-                      Location
+                    <div className="text-xs font-medium text-[#C1F6ED]/80">
+                      Capabilities
                     </div>
-                    <div className="font-semibold text-[#F5F8F6]">
-                      {COMPANY_INFO.location}
+                    <div className="font-semibold text-white">
+                      Software, Web, Mobile, Cloud, AI &amp; IT Consulting
                     </div>
                   </div>
                 </div>

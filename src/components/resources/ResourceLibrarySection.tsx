@@ -7,13 +7,19 @@ import {
 } from '../../data/resources'
 import type { ResourceCategory } from '../../types/resources'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
 import { Container } from '../ui/Container'
 import { SectionHeader } from '../ui/SectionHeader'
 import { ResourcePreviewArtwork } from './ResourcePreviewArtwork'
 
+const ARTICLE_ACCENTS = [
+  { bar: 'from-[#02353C] to-[#065A63]', pill: 'bg-[#E6F4F6] text-[#02353C] border-[#02353C]/25' },
+  { bar: 'from-[#0B6E4F] to-[#2EAF7D]', pill: 'bg-[#E7F9F1] text-[#0B6E4F] border-[#2EAF7D]/45' },
+  { bar: 'from-[#065A63] to-[#3FD0C9]', pill: 'bg-[#E6FAFA] text-[#065A63] border-[#3FD0C9]/55' },
+  { bar: 'from-[#449342] to-[#2EAF7D]', pill: 'bg-[#ECF8EC] text-[#2F6E2E] border-[#449342]/45' },
+] as const
+
 /**
- * Filterable library of eight practical software engineering and digital strategy guides.
+ * Colour-coded filterable library of practical software engineering and digital strategy guides.
  */
 export function ResourceLibrarySection() {
   const [selectedCategory, setSelectedCategory] =
@@ -29,7 +35,7 @@ export function ResourceLibrarySection() {
   return (
     <section
       id="resource-library"
-      className="scroll-mt-24 border-b border-border-subtle bg-[#F5F8F6] py-16 sm:py-20"
+      className="scroll-mt-24 border-b border-[#D5E6E1] bg-white py-16 sm:py-20"
     >
       <Container className="space-y-10">
         <AnimatedReveal>
@@ -40,11 +46,11 @@ export function ResourceLibrarySection() {
           />
         </AnimatedReveal>
 
-        {/* Category Filter Pills */}
+        {/* Pill Category Filter Bar */}
         <div
           role="tablist"
           aria-label="Filter resources by category"
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-2 border-b border-[#DCE8E5] pb-3.5"
         >
           {RESOURCE_CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category
@@ -55,10 +61,10 @@ export function ResourceLibrarySection() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedCategory(category)}
-                className={`rounded-full border px-3.5 py-1.5 font-display text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise sm:text-sm ${
+                className={`rounded-full px-4 py-2 font-display text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:text-sm ${
                   isSelected
-                    ? 'border-brand-deep-teal bg-brand-deep-teal text-white shadow-xs'
-                    : 'border-border-subtle bg-white text-slate-600 hover:border-brand-turquoise hover:text-brand-deep-teal'
+                    ? 'bg-gradient-to-r from-[#02353C] to-[#0B6E4F] text-white shadow-sm'
+                    : 'border border-[#DCE8E5] bg-[#F4FAF8] text-slate-600 hover:border-[#2EAF7D] hover:bg-[#E7F9F4] hover:text-[#02353C]'
                 }`}
               >
                 {category}
@@ -69,61 +75,72 @@ export function ResourceLibrarySection() {
 
         {/* Articles Grid */}
         <div className="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleArticles.map((article, index) => (
-            <AnimatedReveal
-              key={article.slug}
-              delay={Math.min(index * 0.04, 0.24)}
-              className="h-full"
-            >
-              <article
-                id={article.anchorId}
-                className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-turquoise/75 hover:shadow-[var(--shadow-card-hover)]"
+          {visibleArticles.map((article, index) => {
+            const style = ARTICLE_ACCENTS[index % ARTICLE_ACCENTS.length]
+            return (
+              <AnimatedReveal
+                key={article.slug}
+                delay={Math.min(index * 0.04, 0.24)}
+                className="h-full"
               >
-                <ResourcePreviewArtwork
-                  variant={article.artwork}
-                  title={article.title}
-                />
+                <article
+                  id={article.anchorId}
+                  className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-[#CBEBE4] bg-white shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-1 hover:border-[#2EAF7D] hover:shadow-[var(--shadow-card-hover)]"
+                >
+                  <div
+                    aria-hidden="true"
+                    className={`h-1.5 w-full bg-gradient-to-r ${style.bar}`}
+                  />
+                  <ResourcePreviewArtwork
+                    variant={article.artwork}
+                    title={article.title}
+                  />
 
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div className="space-y-3.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge tone="mint">{article.category}</Badge>
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        {article.readingTime}
-                      </span>
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="space-y-3.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${style.pill}`}
+                        >
+                          {article.category}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                          <Clock className="h-3.5 w-3.5 text-[#0B6E4F]" aria-hidden="true" />
+                          {article.readingTime}
+                        </span>
+                      </div>
+
+                      <h3 className="text-lg font-bold leading-snug text-[#02353C] transition-colors group-hover:text-[#0B6E4F]">
+                        {article.title}
+                      </h3>
+
+                      <p className="text-sm leading-relaxed text-slate-600">
+                        {article.shortDescription}
+                      </p>
                     </div>
 
-                    <h3 className="text-lg font-bold leading-snug text-brand-deep-teal transition-colors group-hover:text-brand-emerald">
-                      {article.title}
-                    </h3>
+                    <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                        <BookOpen className="h-3.5 w-3.5 text-[#02353C]" aria-hidden="true" />
+                        {article.guideLabel}
+                      </span>
 
-                    <p className="text-sm leading-relaxed text-slate-600">
-                      {article.shortDescription}
-                    </p>
+                      <Link
+                        to={`/resources/${article.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B6E4F] transition-colors hover:text-[#02353C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#02353C]"
+                      >
+                        <span>Read More</span>
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </div>
                   </div>
-
-                  <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                      <BookOpen className="h-3.5 w-3.5 text-brand-deep-teal" aria-hidden="true" />
-                      {article.guideLabel}
-                    </span>
-
-                    <Link
-                      to={`/resources/${article.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep-teal transition-colors hover:text-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise"
-                    >
-                      <span>Read More</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            </AnimatedReveal>
-          ))}
+                </article>
+              </AnimatedReveal>
+            )
+          })}
         </div>
       </Container>
     </section>

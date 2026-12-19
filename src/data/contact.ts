@@ -84,10 +84,10 @@ export const CONTACT_FAQS: ContactFaqItem[] = [
       'We deliver Software Development, Web Development, Mobile App Development, E-commerce Solutions, Cloud Computing, DevOps & Automation, AI & Business Automation, IT Consulting, and UI/UX Design.',
   },
   {
-    id: 'faq-location-remote',
-    question: 'Do you work only with businesses in Visakhapatnam or also remotely?',
+    id: 'faq-remote-collaboration',
+    question: 'How does RAADAIL collaborate with organizations across different regions?',
     answer:
-      'While RAADAIL – IT Services & Business Solutions is based in Visakhapatnam, Andhra Pradesh, India, we collaborate smoothly with organizations across India and internationally through structured remote communication.',
+      'RAADAIL – IT Services & Business Solutions collaborates smoothly with organizations across time zones through structured milestone reviews, shared documentation, and direct remote communication.',
   },
   {
     id: 'faq-engagement-process',

@@ -25,10 +25,7 @@ export function createHealthRouter(
             enabled: emailStatus.enabled,
             configured: emailStatus.configured,
             verified: emailStatus.verified,
-            providerHost: emailStatus.providerHost,
-            fromEmail: emailStatus.fromEmail,
             errorCode: emailStatus.errorCode,
-            message: emailStatus.message,
           }
         : undefined,
       timestamp: new Date().toISOString(),

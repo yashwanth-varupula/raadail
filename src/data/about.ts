@@ -6,10 +6,10 @@ import type {
 } from '../types/about'
 
 export const ABOUT_HERO_CONTENT = {
-  eyebrow: 'About RAADAIL • Visakhapatnam, Andhra Pradesh, India',
+  eyebrow: 'About RAADAIL – IT Services & Business Solutions',
   headline: 'Technology With Purpose. Innovation With Direction.',
   description:
-    'RAADAIL – IT Services & Business Solutions is a newly established technology company based in Visakhapatnam, focused on helping businesses grow through software development, cloud computing, automation, design, and IT consulting.',
+    'RAADAIL – IT Services & Business Solutions is a newly established technology company focused on helping businesses grow through software development, cloud computing, automation, design, and IT consulting.',
   primaryCta: { label: 'Contact Our Team', to: '/contact' },
   secondaryCta: { label: 'Explore Services', to: '/services' },
 } as const
@@ -49,11 +49,11 @@ export const OUR_STORY_CONTENT = {
   eyebrow: 'Our Story • Founding Purpose',
   title: 'Built to connect practical technology with real business outcomes',
   paragraphs: [
-    'RAADAIL – IT Services & Business Solutions was established in Visakhapatnam around a straightforward observation: many growing organizations struggle not from a lack of ambition, but from disconnected tools, manual processes, and software that fails to fit how their teams actually work.',
+    'RAADAIL – IT Services & Business Solutions was established around a straightforward observation: many growing organizations struggle not from a lack of ambition, but from disconnected tools, manual processes, and software that fails to fit how their teams actually work.',
     'As a newly starting IT services and business solutions company, we do not claim decades of legacy history. Instead, we bring fresh focus, modern technology practices, and direct accountability to every business engagement we undertake.',
     'Our founding purpose is to earn lasting trust through transparent communication, practical IT consulting, and digital solutions designed to create measurable business impact over time.',
   ],
-  note: 'Honest company profile reflecting RAADAIL’s current stage and founding direction in Visakhapatnam.',
+  note: 'Honest company profile reflecting RAADAIL’s current stage and founding direction.',
 } as const
 
 export const MISSION_VISION_CONTENT = {

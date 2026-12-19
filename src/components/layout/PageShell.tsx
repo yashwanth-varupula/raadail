@@ -9,18 +9,18 @@ interface PageShellProps {
 }
 
 /**
- * Global application shell pairing navigation and enterprise footer.
+ * Global application shell pairing white Microsoft-inspired corporate navigation and light footer.
  */
 export function PageShell({
   children,
   stickyNavbar = true,
-  navbarTheme = 'dark',
+  navbarTheme = 'light',
 }: PageShellProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-surface-canvas text-[#050B09]">
+    <div className="flex min-h-screen flex-col bg-white text-[#1A1A1A]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-md focus:bg-[#08DF9C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#050B09] focus:shadow-lg focus:outline-none"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[4px] focus:bg-[#02353C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-none"
       >
         Skip to main content
       </a>

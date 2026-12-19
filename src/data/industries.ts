@@ -4,7 +4,7 @@ import type {
 } from '../types/industries'
 
 export const INDUSTRIES_HERO_CONTENT = {
-  eyebrow: 'RAADAIL Industries • Visakhapatnam, Andhra Pradesh',
+  eyebrow: 'RAADAIL Industries • Technology Solutions',
   headline: 'Technology Solutions for Every Industry',
   description:
     'Every industry faces unique challenges. We develop digital solutions that help businesses modernize operations, improve experiences and grow through technology.',

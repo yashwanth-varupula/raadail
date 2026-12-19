@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-type BadgeTone = 'mint' | 'teal' | 'emerald' | 'dark' | 'darkEmerald'
+type BadgeTone = 'mint' | 'teal' | 'emerald' | 'dark' | 'darkEmerald' | 'turquoise'
 
 interface BadgeProps {
   children: ReactNode
@@ -9,15 +9,16 @@ interface BadgeProps {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  mint: 'bg-brand-mint/70 text-brand-deep-teal border border-brand-turquoise/40',
-  teal: 'bg-brand-deep-teal text-brand-mint border border-border-teal',
-  emerald: 'bg-brand-emerald/12 text-brand-deep-teal border border-brand-emerald/30',
-  dark: 'bg-[#0B2119] text-[#C1F6ED] border border-[#08DF9C]/30',
-  darkEmerald: 'bg-[#0B2119] text-[#C1F6ED] border border-[#08DF9C]/30',
+  mint: 'bg-gradient-to-r from-[#D5FBF4] to-[#E8FBF7] text-[#02353C] border border-[#3FD0C9]/55',
+  teal: 'bg-gradient-to-r from-[#02353C] to-[#065A63] text-[#C1F6ED] border border-[#114D55]',
+  emerald: 'bg-[#2EAF7D]/14 text-[#0B6E4F] border border-[#2EAF7D]/45',
+  turquoise: 'bg-[#3FD0C9]/18 text-[#02353C] border border-[#3FD0C9]/60',
+  dark: 'bg-white/12 text-[#C1F6ED] border border-[#3FD0C9]/50 backdrop-blur-xs',
+  darkEmerald: 'bg-[#044E58] text-[#C1F6ED] border border-[#3FD0C9]/45',
 }
 
 /**
- * Compact pill badge for section eyebrows, technology tags, and status labels.
+ * Compact highlight badge using coordinated RAADAIL Deep Teal, Mint, Emerald, and Turquoise shades.
  */
 export function Badge({ children, tone = 'mint', className = '' }: BadgeProps) {
   return (

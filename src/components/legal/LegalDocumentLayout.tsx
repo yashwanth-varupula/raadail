@@ -23,10 +23,10 @@ export function LegalDocumentLayout({
 }: LegalDocumentLayoutProps) {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border-teal bg-brand-deep-teal py-14 text-[#F5F8F6] sm:py-18">
+      <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] py-14 text-white sm:py-18">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(8,223,156,0.15),transparent_48%),radial-gradient(circle_at_12%_88%,rgba(11,33,25,0.9),transparent_45%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_18%,rgba(63,208,201,0.28),transparent_48%)]"
         />
         <Container className="relative space-y-5">
           <motion.div
@@ -36,15 +36,15 @@ export function LegalDocumentLayout({
             className="max-w-3xl space-y-4"
           >
             <Badge tone="dark">{content.eyebrow}</Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-5xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               {content.title}
             </h1>
-            <p className="text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+            <p className="text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
               {content.subtitle}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-border-teal bg-surface-teal-elevated px-3.5 py-1.5 text-xs font-medium text-brand-mint">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/45 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#C1F6ED] backdrop-blur-xs">
               <ShieldCheck
-                className="h-3.5 w-3.5 text-brand-turquoise"
+                className="h-3.5 w-3.5 text-[#3FD0C9]"
                 aria-hidden="true"
               />
               <span>{content.statusBadge}</span>
@@ -68,13 +68,13 @@ export function LegalDocumentLayout({
                   className="mt-4 flex flex-col gap-1.5"
                 >
                   {content.sections.map((section) => (
-                    <a
+                    <Link
                       key={section.id}
-                      href={`#${section.id}`}
+                      to={`#${section.id}`}
                       className="rounded-lg px-2.5 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-brand-mint/45 hover:text-brand-deep-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise"
                     >
                       {section.heading}
-                    </a>
+                    </Link>
                   ))}
                 </nav>
               </Card>
@@ -213,10 +213,10 @@ export function LegalDocumentLayout({
                 className="flex flex-col items-start justify-between gap-4 p-6 sm:flex-row sm:items-center sm:p-8"
               >
                 <div className="space-y-1">
-                  <h2 className="text-lg font-bold text-[#F5F8F6]">
+                  <h2 className="text-lg font-semibold text-white">
                     Manage Preferences or Reach Our Team
                   </h2>
-                  <p className="text-sm text-[#A7B5AE]">
+                  <p className="text-sm text-[#C1F6ED]/85">
                     Need to opt out of newsletter communications or discuss a
                     question directly?
                   </p>
@@ -225,7 +225,7 @@ export function LegalDocumentLayout({
                   <Button to="/unsubscribe" variant="outlineDarkEmerald" size="sm">
                     Unsubscribe
                   </Button>
-                  <Button to="/contact" variant="green" size="sm">
+                  <Button to="/contact" variant="onDark" size="sm">
                     Contact Us
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Button>

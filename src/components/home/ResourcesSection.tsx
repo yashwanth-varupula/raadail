@@ -1,87 +1,108 @@
-import { ArrowRight, BookOpen } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SAMPLE_RESOURCES_DATA } from '../../data/home'
+import { FEATURED_ARTICLE, RESOURCE_LIBRARY_ARTICLES } from '../../data/resources'
+import { ResourcePreviewArtwork } from '../resources/ResourcePreviewArtwork'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { SectionHeader } from '../ui/SectionHeader'
 
+const HOME_ARTWORK_BY_ROUTE = new Map([
+  [
+    `/resources/${FEATURED_ARTICLE.slug}`,
+    FEATURED_ARTICLE.artwork,
+  ],
+  ...RESOURCE_LIBRARY_ARTICLES.map(
+    (item) => [`/resources/${item.slug}`, item.artwork] as const,
+  ),
+])
+
+const RESOURCE_BADGE_COLORS = [
+  'bg-[#E6FAF7] text-[#02353C] border-[#3FD0C9]/55',
+  'bg-[#E7F9F1] text-[#0B6E4F] border-[#2EAF7D]/55',
+  'bg-[#ECF8EC] text-[#2F6E2E] border-[#449342]/45',
+] as const
+
 /**
- * Sample technical editorial cards clearly labeled as preview content pending publication approval.
+ * Lagoon-tinted Resources & Insights band with colourful category artwork cards.
  */
 export function ResourcesSection() {
   return (
     <section
       id="resources"
-      className="scroll-mt-24 bg-surface-canvas py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-20 border-t border-[#D3EBE5] bg-gradient-to-b from-[#EDF8F5] to-white py-14 sm:py-18 lg:py-20"
     >
-      <Container className="space-y-12">
+      <Container className="space-y-10">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <AnimatedReveal>
             <SectionHeader
               eyebrow="Resources & Insights"
               title="Practical technology guides for growing businesses"
-              description="Explore clear educational perspectives on digital transformation, practical AI adoption, and cloud readiness designed to help leaders make informed decisions."
+              description="Read structured educational articles covering digital transformation, practical AI adoption, and cloud readiness."
             />
           </AnimatedReveal>
-          <AnimatedReveal delay={0.08} className="shrink-0">
-            <Button to="/resources" variant="outline">
-              All resources
+          <AnimatedReveal delay={0.05} className="shrink-0">
+            <Link
+              to="/resources"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#CBEBE4] bg-white px-4 py-2 text-sm font-semibold text-[#02353C] shadow-2xs transition-colors hover:border-[#2EAF7D] hover:bg-[#02353C] hover:text-white"
+            >
+              Browse all resources
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            </Link>
           </AnimatedReveal>
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          {SAMPLE_RESOURCES_DATA.map((article, index) => (
-            <AnimatedReveal key={article.id} delay={index * 0.08}>
-              <Card interactive className="group flex h-full flex-col justify-between p-6">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <Badge tone="emerald">{article.category}</Badge>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-surface-subtle px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-                      <BookOpen className="h-3 w-3 text-brand-deep-teal" aria-hidden="true" />
-                      {article.statusBadge}
-                    </span>
-                  </div>
+          {SAMPLE_RESOURCES_DATA.map((article, index) => {
+            const artworkVariant =
+              HOME_ARTWORK_BY_ROUTE.get(article.to) ?? 'transformation'
+            const badgeClass =
+              RESOURCE_BADGE_COLORS[index % RESOURCE_BADGE_COLORS.length]
+            return (
+              <AnimatedReveal key={article.id} delay={index * 0.06} className="h-full">
+                <Card
+                  interactive
+                  className="group flex h-full flex-col justify-between bg-white p-5"
+                >
+                  <div className="space-y-4">
+                    <div className="overflow-hidden rounded-xl border border-[#CBEBE4]">
+                      <ResourcePreviewArtwork
+                        variant={artworkVariant}
+                        title={article.title}
+                        className="aspect-[16/9]"
+                      />
+                    </div>
 
-                  <h3 className="text-lg font-bold leading-snug text-brand-deep-teal transition-colors group-hover:text-brand-emerald">
-                    {article.title}
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-slate-600">
-                    {article.excerpt}
-                  </p>
-                </div>
-
-                <div className="mt-6 space-y-4 border-t border-border-subtle pt-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {article.topics.map((topic) => (
+                    <div className="flex items-center justify-between gap-2 text-xs">
                       <span
-                        key={topic}
-                        className="rounded-md bg-surface-subtle px-2 py-1 text-[11px] font-medium text-slate-600"
+                        className={`rounded-full border px-2.5 py-0.5 font-display font-bold tracking-wider uppercase ${badgeClass}`}
                       >
-                        {topic}
+                        {article.category}
                       </span>
-                    ))}
+                      <span className="font-medium text-slate-500">{article.statusBadge}</span>
+                    </div>
+
+                    <h3 className="text-lg font-bold leading-snug text-[#02353C] group-hover:text-[#0B6E4F]">
+                      {article.title}
+                    </h3>
+
+                    <p className="text-sm leading-relaxed text-slate-600">
+                      {article.excerpt}
+                    </p>
                   </div>
 
-                  <Link
-                    to={article.to}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-deep-teal transition-colors hover:text-brand-emerald focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise"
-                  >
-                    Read article
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </Card>
-            </AnimatedReveal>
-          ))}
+                  <div className="mt-6 pt-2">
+                    <Button to={article.to} variant="primary" size="sm">
+                      Read Article
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Button>
+                  </div>
+                </Card>
+              </AnimatedReveal>
+            )
+          })}
         </div>
       </Container>
     </section>

@@ -5,7 +5,7 @@ import type {
 } from '../types/services'
 
 export const SERVICES_HERO_CONTENT = {
-  eyebrow: 'RAADAIL Services • Visakhapatnam, Andhra Pradesh',
+  eyebrow: 'RAADAIL Services • IT Services & Business Solutions',
   headline: 'Technology Solutions Built Around Your Business',
   description:
     'RAADAIL – IT Services & Business Solutions partners with organizations to build dependable software, modernize operations on the cloud, automate manual workflows, and design digital experiences aligned with real commercial goals.',
@@ -363,7 +363,7 @@ export const WHY_RAADAIL_PILLARS: WhyRaadailPillar[] = [
   {
     title: 'Transparent Collaboration',
     description:
-      'Direct communication with our Visakhapatnam team, honest technical advice, and predictable milestone visibility throughout delivery.',
+      'Direct communication with our engineering team, honest technical advice, and predictable milestone visibility throughout delivery.',
     highlight: 'Accountable partner',
   },
 ]

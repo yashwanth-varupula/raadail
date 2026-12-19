@@ -13,7 +13,7 @@ interface PageIntroProps {
 }
 
 /**
- * Reusable inner-page hero header following RAADAIL's Azure-inspired grid rhythm.
+ * Reusable inner-page hero header with vibrant Deep Teal to Ocean-Emerald gradient backdrop.
  */
 export function PageIntro({
   eyebrow,
@@ -23,18 +23,18 @@ export function PageIntro({
   primaryCtaTo = '/contact',
 }: PageIntroProps) {
   return (
-    <section className="relative overflow-hidden border-b border-border-teal bg-brand-deep-teal py-16 text-[#F5F8F6] sm:py-20">
+    <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] py-16 text-white sm:py-20">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(8,223,156,0.18),transparent_48%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(63,208,201,0.28),transparent_48%),radial-gradient(circle_at_bottom_left,rgba(46,175,125,0.22),transparent_45%)]"
       />
       <Container className="relative">
-        <AnimatedReveal className="max-w-3xl space-y-5">
+        <AnimatedReveal immediate className="max-w-3xl space-y-5">
           <Badge tone="dark">{eyebrow}</Badge>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-5xl">
+          <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
             {title}
           </h1>
-          <p className="text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+          <p className="text-base leading-relaxed text-[#D5F3ED] sm:text-lg">
             {description}
           </p>
           <div className="pt-2">

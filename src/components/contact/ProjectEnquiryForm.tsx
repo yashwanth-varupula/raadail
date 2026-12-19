@@ -175,7 +175,7 @@ export function ProjectEnquiryForm() {
   return (
     <section
       id="project-enquiry-form"
-      className="scroll-mt-24 border-b border-border-subtle bg-[#F5F8F6] py-16 sm:py-20"
+      className="scroll-mt-24 border-b border-[#D5E6E1] bg-gradient-to-b from-[#F4FAF8] to-[#EBF9F6] py-16 sm:py-20"
     >
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
@@ -187,7 +187,7 @@ export function ProjectEnquiryForm() {
               description="Share a quick overview of your software idea, workflow challenge, or modernization goal. Clear context helps us prepare a focused first conversation."
             />
 
-            <div className="rounded-2xl border border-brand-turquoise/40 bg-gradient-to-br from-[#F2FBF7] to-[#F5F8F6] p-6 shadow-[var(--shadow-card)]">
+            <div className="rounded-2xl border border-[#9FE8DC] bg-gradient-to-br from-[#DDF8F2] via-[#EBF9F6] to-white p-6 shadow-[var(--shadow-card)]">
               <div className="flex items-start gap-3">
                 <Info
                   className="mt-0.5 h-5 w-5 shrink-0 text-brand-deep-teal"
@@ -230,7 +230,12 @@ export function ProjectEnquiryForm() {
 
           {/* Right Form Column */}
           <AnimatedReveal delay={0.08} className="lg:col-span-7">
-            <div className="rounded-3xl border border-border-subtle bg-white p-7 shadow-[var(--shadow-card)] sm:p-9">
+            <div className="overflow-hidden rounded-2xl border border-[#CBEBE4] bg-white shadow-[0_14px_38px_-14px_rgba(2,53,60,0.12)]">
+              <div
+                aria-hidden="true"
+                className="h-1.5 w-full bg-gradient-to-r from-[#02353C] via-[#2EAF7D] to-[#3FD0C9]"
+              />
+              <div className="p-7 sm:p-9">
               {result ? (
                 <div role="status" className="space-y-6">
                   <div className="flex items-start gap-3.5 rounded-2xl border border-brand-turquoise/45 bg-[#EDF8F3] p-5">
@@ -654,6 +659,7 @@ export function ProjectEnquiryForm() {
                   </div>
                 </form>
               )}
+              </div>
             </div>
           </AnimatedReveal>
         </div>

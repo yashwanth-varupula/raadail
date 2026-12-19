@@ -31,7 +31,7 @@ export function ContactFaqSection() {
             return (
               <div
                 key={faq.id}
-                className="overflow-hidden rounded-2xl border border-border-subtle bg-surface-subtle transition-colors hover:border-brand-turquoise/60"
+                className="overflow-hidden rounded-2xl border border-[#CBEBE4] bg-gradient-to-br from-[#F4FAF8] to-white transition-colors hover:border-[#2EAF7D]"
               >
                 <h3>
                   <button
@@ -39,7 +39,7 @@ export function ContactFaqSection() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenId(isOpen ? null : faq.id)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-brand-deep-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise sm:text-lg"
+                    className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left font-display text-base font-bold text-[#02353C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3FD0C9] sm:text-lg"
                   >
                     <span>{faq.question}</span>
                     <ChevronDown

@@ -1,15 +1,15 @@
 import { ArrowDown, BookOpen } from 'lucide-react'
+import { RAADAIL_VISUALS } from '../../assets/visuals'
 import {
   RESOURCE_CATEGORIES,
   RESOURCES_HERO_CONTENT,
 } from '../../data/resources'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 
 /**
- * Deep Teal editorial hero for RAADAIL's Resources page.
+ * Rich Deep-Teal to Lagoon gradient editorial hero for RAADAIL's Resources page.
  */
 export function ResourcesHero() {
   function scrollToResources() {
@@ -22,22 +22,28 @@ export function ResourcesHero() {
   const topics = RESOURCE_CATEGORIES.filter((c) => c !== 'All Resources')
 
   return (
-    <section className="relative overflow-hidden border-b border-border-teal bg-brand-deep-teal py-16 text-[#F5F8F6] sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] py-14 text-white sm:py-18 lg:py-22">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(8,223,156,0.16),transparent_48%),radial-gradient(circle_at_12%_86%,rgba(11,33,25,0.9),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_20%,rgba(63,208,201,0.3),transparent_48%),radial-gradient(circle_at_12%_88%,rgba(68,147,66,0.24),transparent_46%)]"
       />
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <AnimatedReveal className="space-y-6 lg:col-span-7">
-            <Badge tone="dark">{RESOURCES_HERO_CONTENT.eyebrow}</Badge>
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <AnimatedReveal immediate className="space-y-5 lg:col-span-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/50 bg-white/10 px-3.5 py-1 font-display text-xs font-bold tracking-[0.12em] text-[#C1F6ED] uppercase backdrop-blur-xs">
+              <BookOpen className="h-3.5 w-3.5 text-[#3FD0C9]" aria-hidden="true" />
+              {RESOURCES_HERO_CONTENT.eyebrow}
+            </span>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-5xl lg:leading-[1.12]">
-              {RESOURCES_HERO_CONTENT.headline}
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:leading-[1.1]">
+              Insights That Move{' '}
+              <span className="bg-gradient-to-r from-[#C1F6ED] via-[#3FD0C9] to-[#6EE7B7] bg-clip-text text-transparent">
+                Technology Forward.
+              </span>
             </h1>
 
-            <p className="max-w-2xl text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
               {RESOURCES_HERO_CONTENT.description}
             </p>
 
@@ -54,27 +60,38 @@ export function ResourcesHero() {
             </div>
           </AnimatedReveal>
 
-          <AnimatedReveal delay={0.12} className="lg:col-span-5">
-            <div className="rounded-2xl border border-border-teal bg-surface-teal-elevated/90 p-6 shadow-2xl backdrop-blur-sm">
-              <div className="flex items-center justify-between border-b border-border-teal pb-3.5">
-                <span className="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-wider text-brand-turquoise uppercase">
-                  <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  Knowledge Topics
-                </span>
-                <span className="text-xs text-[#A7B5AE]">
-                  Practical Guides
-                </span>
-              </div>
+          <AnimatedReveal immediate delay={0.1} className="lg:col-span-6">
+            <div className="rounded-2xl bg-gradient-to-tr from-[#3FD0C9]/65 via-[#2EAF7D]/45 to-[#C1F6ED]/70 p-1.5 shadow-[0_24px_60px_-16px_rgba(1,22,26,0.65)]">
+              <div className="overflow-hidden rounded-[13px] bg-white">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#EBF9F6]">
+                  <img
+                    src={RAADAIL_VISUALS.heroCloudAi}
+                    alt="RAADAIL cloud computing, architecture, and practical AI resources"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {topics.map((topic) => (
-                  <span
-                    key={topic}
-                    className="rounded-lg border border-border-teal bg-brand-deep-teal/80 px-3 py-1.5 font-display text-xs font-medium text-brand-mint"
-                  >
-                    {topic}
-                  </span>
-                ))}
+                <div className="p-5 sm:p-6">
+                  <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span className="font-display text-xs font-bold tracking-wider text-[#02353C] uppercase">
+                      Knowledge Topics
+                    </span>
+                    <span className="rounded-full bg-[#EBF9F6] px-2.5 py-0.5 text-xs font-semibold text-[#0B6E4F]">
+                      Practical Guides
+                    </span>
+                  </div>
+
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {topics.map((topic) => (
+                      <span
+                        key={topic}
+                        className="rounded-full border border-[#CBEBE4] bg-[#F4FAF8] px-3 py-1 font-display text-xs font-semibold text-[#02353C]"
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </AnimatedReveal>

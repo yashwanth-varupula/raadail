@@ -1,45 +1,51 @@
-import { ArrowRight, MapPin } from 'lucide-react'
+import { ArrowRight, Sparkles } from 'lucide-react'
 import { COMPANY_INFO } from '../../data/site'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
 import { Button } from '../ui/Button'
 import { Container } from '../ui/Container'
 
 /**
- * Conversion-focused enterprise CTA band anchored to RAADAIL's Visakhapatnam team.
+ * Vibrant Deep-Teal to Lagoon-Emerald executive CTA banner ahead of the footer.
  */
 export function ContactCtaSection() {
   return (
     <section
       id="contact-cta"
-      className="relative scroll-mt-24 overflow-hidden border-t border-[#17382B] bg-[#0B2119] py-16 text-[#F5F8F6] sm:py-20"
+      className="scroll-mt-20 bg-gradient-to-b from-white to-[#EEF9F6] py-14 sm:py-16"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(8,223,156,0.2),transparent_48%),radial-gradient(circle_at_bottom_right,rgba(193,246,237,0.14),transparent_48%)]"
-      />
+      <Container>
+        <AnimatedReveal className="relative overflow-hidden rounded-2xl border border-[#14656F] bg-gradient-to-r from-[#02353C] via-[#065761] to-[#0B6E4F] p-8 text-white shadow-[0_20px_50px_-14px_rgba(2,53,60,0.42)] sm:p-10 lg:p-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#3FD0C9]/25 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#2EAF7D]/25 blur-3xl"
+          />
 
-      <Container className="relative">
-        <AnimatedReveal className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-[#17382B] bg-[#050B09]/90 p-8 shadow-2xl backdrop-blur-sm sm:p-10 lg:flex-row lg:items-center lg:p-12">
-          <div className="max-w-2xl space-y-3.5">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-brand-turquoise uppercase">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{COMPANY_INFO.location}</span>
+          <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+            <div className="max-w-2xl space-y-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#3FD0C9]/40 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wider text-[#C1F6ED] uppercase">
+                <Sparkles className="h-3.5 w-3.5 text-[#3FD0C9]" aria-hidden="true" />
+                <span>{COMPANY_INFO.officialTagline}</span>
+              </div>
+              <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                Have a Project in Mind?
+              </h2>
+              <p className="text-base leading-relaxed text-[#D8F3EE]">
+                Share your business goals or technology requirements with our team.
+                We will schedule a focused discovery conversation to outline clear
+                solutions and next steps.
+              </p>
             </div>
-            <h2 className="text-3xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-4xl">
-              Have a Project in Mind?
-            </h2>
-            <p className="text-base leading-relaxed text-[#A7B5AE]">
-              Share your business goals or technology requirements with our team
-              in Visakhapatnam. We will schedule a focused discovery conversation
-              to map out solutions, timelines, and practical next steps.
-            </p>
-          </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <Button to="/contact" variant="green" size="lg">
-              Contact Our Team
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <Button to="/contact" variant="onDark" size="lg">
+                Contact Our Team
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
         </AnimatedReveal>
       </Container>

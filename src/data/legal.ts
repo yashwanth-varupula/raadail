@@ -23,7 +23,7 @@ export const PRIVACY_POLICY_CONTENT: LegalPageContent = {
     'How RAADAIL – IT Services & Business Solutions collects, uses, stores, and protects information submitted through this website.',
   statusBadge: 'Drafted for Publication • Pending Final Owner Review',
   reviewNotice:
-    'Development Note: Specific statutory entity details, designated grievance officer contact details (if applicable under Indian IT/DPDP rules), and final retention periods require confirmation by the RAADAIL company owner before final commercial launch.',
+    'Development Note: Specific statutory entity details, designated grievance officer contact details (if applicable under data-protection rules), and final retention periods require confirmation by the RAADAIL company owner before final commercial launch.',
   contactPrompt:
     'Questions about this Privacy Policy, your stored contact information, or data deletion requests may be sent directly to contact@raadail.com.',
   sections: [
@@ -116,7 +116,7 @@ export const PRIVACY_POLICY_CONTENT: LegalPageContent = {
       heading: '8. Contact Information',
       paragraphs: [
         'For privacy questions, consent updates, or data access/deletion requests, please contact RAADAIL – IT Services & Business Solutions directly:',
-        'Email: contact@raadail.com • Location: Visakhapatnam, Andhra Pradesh, India.',
+        'Email: contact@raadail.com',
       ],
     },
   ],
@@ -190,14 +190,14 @@ export const TERMS_AND_CONDITIONS_CONTENT: LegalPageContent = {
         'RAADAIL may revise these Terms & Conditions from time to time to reflect updates to our website features, operational tools, or applicable legal requirements. Updated versions take effect when published on this page.',
       ],
       notice:
-        'Company Owner Review Required: Exact corporate registration name, governing jurisdiction (e.g., courts in Andhra Pradesh, India), and formal notice provisions should be confirmed prior to commercial launch.',
+        'Company Owner Review Required: Exact corporate registration name, governing jurisdiction, and formal notice provisions should be confirmed prior to commercial launch.',
     },
     {
       id: 'terms-contact',
       heading: '8. Contact Information',
       paragraphs: [
         'If you have questions regarding these Terms & Conditions or wish to request formal engagement terms, contact us at:',
-        'Email: contact@raadail.com • Location: Visakhapatnam, Andhra Pradesh, India.',
+        'Email: contact@raadail.com',
       ],
     },
   ],

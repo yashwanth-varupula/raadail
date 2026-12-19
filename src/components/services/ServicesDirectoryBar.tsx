@@ -1,12 +1,16 @@
-import { ArrowDownRight } from 'lucide-react'
+import { ArrowRight, Layers, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+import { RAADAIL_VISUALS } from '../../assets/visuals'
 import { SERVICE_CATEGORIES, SERVICES_CATALOG } from '../../data/services'
+import type { ServiceCategoryName } from '../../types/services'
 import { AnimatedReveal } from '../ui/AnimatedReveal'
-import { Badge } from '../ui/Badge'
+import { Button } from '../ui/Button'
+import { Card } from '../ui/Card'
 import { Container } from '../ui/Container'
 import { SectionHeader } from '../ui/SectionHeader'
 import { ServicePracticeIcon } from './ServicesHero'
 
-const CATEGORY_DESCRIPTIONS: Record<string, string> = {
+const CATEGORY_DESCRIPTIONS: Record<ServiceCategoryName, string> = {
   Development:
     'Tailored business software, websites, mobile applications, and digital commerce built around your customers and operations.',
   'Cloud & Automation':
@@ -15,35 +19,117 @@ const CATEGORY_DESCRIPTIONS: Record<string, string> = {
     'Strategic IT consulting and user-centered design helping organizations plan wisely and deliver intuitive experiences.',
 }
 
+const CATEGORY_VISUAL_THEMES: Record<
+  ServiceCategoryName,
+  { bar: string; badge: string; iconBg: string }
+> = {
+  Development: {
+    bar: 'from-[#02353C] via-[#065A63] to-[#3FD0C9]',
+    badge: 'bg-[#E6FAF7] text-[#02353C] border-[#3FD0C9]/55',
+    iconBg: 'from-[#02353C] to-[#065A63]',
+  },
+  'Cloud & Automation': {
+    bar: 'from-[#0B6E4F] via-[#2EAF7D] to-[#3FD0C9]',
+    badge: 'bg-[#E7F9F1] text-[#0B6E4F] border-[#2EAF7D]/55',
+    iconBg: 'from-[#0B6E4F] to-[#2EAF7D]',
+  },
+  'Consulting & Design': {
+    bar: 'from-[#449342] via-[#2EAF7D] to-[#C1F6ED]',
+    badge: 'bg-[#ECF8EC] text-[#2F6E2E] border-[#449342]/45',
+    iconBg: 'from-[#449342] to-[#2EAF7D]',
+  },
+}
+
+function getServicePreviewImage(id: string): string {
+  switch (id) {
+    case 'custom-software':
+    case 'web-development':
+      return RAADAIL_VISUALS.cardSoftware
+    case 'mobile-development':
+    case 'ecommerce':
+      return RAADAIL_VISUALS.cardMobileCommerce
+    case 'cloud-computing':
+    case 'devops-automation':
+      return RAADAIL_VISUALS.cardCloudDevops
+    default:
+      return RAADAIL_VISUALS.cardAiConsulting
+  }
+}
+
 /**
- * Categorized services directory allowing visitors to explore Development, Cloud & Automation, and Consulting & Design.
+ * Interactive colour-coded services showcase with image-led directory cards.
  */
 export function ServicesDirectoryBar() {
+  const [activeCategory, setActiveCategory] = useState<'All' | ServiceCategoryName>(
+    'All',
+  )
+
+  const visibleCategories =
+    activeCategory === 'All'
+      ? SERVICE_CATEGORIES
+      : SERVICE_CATEGORIES.filter((cat) => cat === activeCategory)
+
   return (
     <section
       id="services-overview"
-      className="scroll-mt-24 border-b border-border-subtle bg-[#F5F8F6] py-14 sm:py-16"
+      className="scroll-mt-20 border-b border-[#D5E6E1] bg-[#F4FAF8] py-14 sm:py-18"
     >
-      <Container className="space-y-12">
-        <AnimatedReveal>
-          <SectionHeader
-            eyebrow="Services Overview"
-            title="Organized around how your business builds, scales, and operates"
-            description="Browse our nine approved service areas across three clear categories—from product development and cloud operations to strategic IT consulting."
-          />
-        </AnimatedReveal>
+      <Container className="space-y-10">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <AnimatedReveal>
+            <SectionHeader
+              eyebrow="Services Overview"
+              title="Organized around how your business builds, scales, and operates"
+              description="Filter by category or select any service below to explore detailed business benefits, capabilities, and engagement scope."
+            />
+          </AnimatedReveal>
 
-        <div className="space-y-10">
-          {SERVICE_CATEGORIES.map((category) => {
-            const categoryServices = SERVICES_CATALOG.filter(
+          <div
+            role="tablist"
+            aria-label="Filter services by category"
+            className="flex flex-wrap gap-2"
+          >
+            {(['All', ...SERVICE_CATEGORIES] as const).map((tab) => {
+              const selected = activeCategory === tab
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => setActiveCategory(tab)}
+                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                    selected
+                      ? 'bg-gradient-to-r from-[#02353C] to-[#0B6E4F] text-white shadow-sm'
+                      : 'border border-[#DCE8E5] bg-white text-[#475569] hover:border-[#2EAF7D] hover:bg-[#EBF9F6] hover:text-[#02353C]'
+                  }`}
+                >
+                  {tab}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="space-y-12">
+          {visibleCategories.map((category) => {
+            const items = SERVICES_CATALOG.filter(
               (item) => item.category === category,
             )
+            const catStyle = CATEGORY_VISUAL_THEMES[category]
 
             return (
               <div key={category} className="space-y-5">
-                <div className="flex flex-col justify-between gap-2 border-b border-border-subtle pb-3 sm:flex-row sm:items-end">
+                <div className="flex flex-col justify-between gap-2 border-b border-[#D5E6E1] pb-3 sm:flex-row sm:items-end">
                   <div className="space-y-1">
-                    <Badge tone="emerald">{category}</Badge>
+                    <span className="inline-flex items-center gap-1.5 font-display text-xs font-bold tracking-[0.12em] text-[#0B6E4F] uppercase">
+                      {category === 'Development' ? (
+                        <Layers className="h-3.5 w-3.5 text-[#2EAF7D]" aria-hidden="true" />
+                      ) : (
+                        <Sparkles className="h-3.5 w-3.5 text-[#2EAF7D]" aria-hidden="true" />
+                      )}
+                      {category}
+                    </span>
                     <p className="text-sm text-slate-600">
                       {CATEGORY_DESCRIPTIONS[category]}
                     </p>
@@ -51,53 +137,77 @@ export function ServicesDirectoryBar() {
                 </div>
 
                 <div
-                  className={`grid gap-4 sm:grid-cols-2 ${
-                    categoryServices.length >= 4
+                  className={`grid gap-5 sm:grid-cols-2 ${
+                    items.length >= 4
                       ? 'lg:grid-cols-4'
-                      : categoryServices.length === 3
+                      : items.length === 3
                         ? 'lg:grid-cols-3'
                         : 'lg:grid-cols-2'
                   }`}
                 >
-                  {categoryServices.map((service, index) => (
-                    <AnimatedReveal
+                  {items.map((service) => (
+                    <Card
                       key={service.id}
-                      delay={Math.min(index * 0.04, 0.2)}
+                      interactive
+                      className="group flex h-full flex-col justify-between overflow-hidden bg-white p-0"
                     >
-                      <a
-                        href={`#${service.id}`}
-                        className="group flex h-full flex-col justify-between rounded-2xl border border-border-subtle bg-white p-5 shadow-[var(--shadow-card)] transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-turquoise/75 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-turquoise"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-mint/70 text-brand-deep-teal transition-colors group-hover:bg-brand-turquoise/35">
-                            <ServicePracticeIcon
-                              icon={service.icon}
-                              className="h-5 w-5"
+                      <div
+                        aria-hidden="true"
+                        className={`h-1.5 w-full bg-gradient-to-r ${catStyle.bar}`}
+                      />
+                      <div className="flex flex-1 flex-col justify-between p-5">
+                        <div className="space-y-4">
+                          <div className="overflow-hidden rounded-xl border border-[#DCE8E5] bg-[#EBF9F6]">
+                            <img
+                              src={getServicePreviewImage(service.id)}
+                              alt={`${service.title} preview visual`}
+                              width={640}
+                              height={360}
+                              className="aspect-[16/9] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                              loading="lazy"
+                              decoding="async"
                             />
-                          </span>
-                          <span className="font-display text-xs font-bold text-slate-400 group-hover:text-brand-emerald">
-                            {service.index}
-                          </span>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1.5 rounded-md bg-gradient-to-r ${catStyle.iconBg} px-2 py-0.5 text-xs font-bold text-white`}
+                            >
+                              <ServicePracticeIcon
+                                icon={service.icon}
+                                className="h-3.5 w-3.5"
+                              />
+                              {service.index}
+                            </span>
+                            <span
+                              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${catStyle.badge}`}
+                            >
+                              {service.category}
+                            </span>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <h2 className="text-lg font-bold text-[#02353C]">
+                              {service.title}
+                            </h2>
+                            <p className="text-sm leading-relaxed text-slate-600">
+                              {service.tagline}
+                            </p>
+                          </div>
                         </div>
 
-                        <div className="mt-4 space-y-1.5">
-                          <h2 className="font-display text-base font-bold text-brand-deep-teal">
-                            {service.title}
-                          </h2>
-                          <p className="text-xs leading-relaxed text-slate-600">
-                            {service.tagline}
-                          </p>
+                        <div className="mt-6 pt-2">
+                          <Button
+                            to={`/services#${service.id}`}
+                            variant="primary"
+                            size="sm"
+                          >
+                            View Details
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Button>
                         </div>
-
-                        <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-emerald group-hover:text-brand-deep-teal">
-                          <span>Explore business benefits</span>
-                          <ArrowDownRight
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                        </div>
-                      </a>
-                    </AnimatedReveal>
+                      </div>
+                    </Card>
                   ))}
                 </div>
               </div>

@@ -13,18 +13,12 @@ const CONTACT_SCHEMA = {
   '@type': 'ContactPage',
   name: 'Contact RAADAIL – IT Services & Business Solutions',
   description:
-    'Contact RAADAIL – IT Services & Business Solutions in Visakhapatnam, Andhra Pradesh, India for software, web, mobile, cloud computing, DevOps, AI automation, design, and IT consulting enquiries.',
+    'Contact RAADAIL – IT Services & Business Solutions for software, web, mobile, cloud computing, DevOps, AI automation, design, and IT consulting enquiries.',
   mainEntity: {
     '@type': 'Organization',
     name: COMPANY_INFO.fullName,
     slogan: 'Transforming Ideas Into Impact.',
     email: COMPANY_INFO.email,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Visakhapatnam',
-      addressRegion: 'Andhra Pradesh',
-      addressCountry: 'IN',
-    },
   },
 } as const
 
@@ -35,7 +29,7 @@ const CONTACT_SCHEMA = {
 export function ContactPage() {
   usePageMetadata(
     'Contact Us | RAADAIL – IT Services & Business Solutions',
-    'Have an idea, operational challenge, or IT project in mind? Connect with RAADAIL – IT Services & Business Solutions in Visakhapatnam, Andhra Pradesh, India.',
+    'Have an idea, operational challenge, or IT project in mind? Connect with RAADAIL – IT Services & Business Solutions.',
     {
       ogType: 'website',
       structuredData: CONTACT_SCHEMA,

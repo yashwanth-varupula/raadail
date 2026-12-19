@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react'
-import { Badge } from './Badge'
 
 interface SectionHeaderProps {
   eyebrow?: string
@@ -12,7 +11,7 @@ interface SectionHeaderProps {
 }
 
 /**
- * Standardized heading block for enterprise page sections.
+ * Corporate editorial heading block with vibrant RAADAIL accent bar and clear visual hierarchy.
  */
 export function SectionHeader({
   eyebrow,
@@ -28,24 +27,40 @@ export function SectionHeader({
 
   return (
     <div
-      className={`flex flex-col gap-4 ${
+      className={`flex flex-col gap-3 ${
         isCentered
           ? 'mx-auto max-w-3xl items-center text-center'
           : 'max-w-3xl items-start'
       } ${className}`}
     >
-      {eyebrow ? <Badge tone={isDark ? 'dark' : 'mint'}>{eyebrow}</Badge> : null}
+      {eyebrow ? (
+        <span
+          className={`inline-flex items-center gap-2 font-display text-xs font-bold tracking-[0.14em] uppercase ${
+            isDark ? 'text-[#3FD0C9]' : 'text-[#0B6E4F]'
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`h-2 w-2 rounded-full ${
+              isDark
+                ? 'bg-gradient-to-r from-[#3FD0C9] to-[#C1F6ED]'
+                : 'bg-gradient-to-r from-[#2EAF7D] to-[#3FD0C9]'
+            }`}
+          />
+          {eyebrow}
+        </span>
+      ) : null}
       <h2
         className={`text-3xl font-bold tracking-tight sm:text-4xl ${
-          isDark ? 'text-white' : 'text-brand-deep-teal'
+          isDark ? 'text-white' : 'text-[#02353C]'
         }`}
       >
         {title}
       </h2>
       {description ? (
         <p
-          className={`text-base leading-relaxed sm:text-lg ${
-            isDark ? 'text-[var(--color-section-dark-muted)]' : 'text-slate-600'
+          className={`text-base leading-relaxed sm:text-[17px] ${
+            isDark ? 'text-[#D5F3ED]' : 'text-slate-600'
           }`}
         >
           {description}

@@ -28,12 +28,12 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-[#050B09] px-6 text-center text-[#F5F8F6]">
-          <div className="max-w-md space-y-4 rounded-2xl border border-[#17382B] bg-[#0B2119] p-8 shadow-xl">
-            <h1 className="font-display text-2xl font-bold text-[#F5F8F6]">
+        <div className="flex min-h-screen flex-col items-center justify-center bg-[#F5F8F6] px-6 text-center text-[#02353C]">
+          <div className="max-w-md space-y-4 rounded-xl border border-slate-200 bg-white p-8 shadow-lg">
+            <h1 className="font-display text-2xl font-bold text-[#02353C]">
               Something went wrong
             </h1>
-            <p className="text-sm leading-relaxed text-[#A7B5AE]">
+            <p className="text-sm leading-relaxed text-slate-600">
               We encountered an unexpected display error. Please reload the page
               or return to the RAADAIL homepage.
             </p>
@@ -41,14 +41,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="rounded-md bg-[#08DF9C] px-4 py-2 text-sm font-semibold text-[#050B09] transition-colors hover:bg-[#35F0B5]"
+                className="rounded-[4px] bg-[#02353C] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#034952]"
               >
                 Reload Page
               </button>
               <Link
                 to="/"
                 onClick={() => this.setState({ hasError: false })}
-                className="rounded-md border border-[#C1F6ED]/40 px-4 py-2 text-sm font-semibold text-[#F5F8F6] transition-colors hover:border-[#08DF9C]"
+                className="rounded-[4px] border border-[#02353C]/30 px-4 py-2 text-sm font-semibold text-[#02353C] transition-colors hover:bg-[#EBF9F6]"
               >
                 Go Home
               </Link>

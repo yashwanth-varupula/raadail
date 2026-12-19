@@ -7,17 +7,17 @@ import { Container } from '../ui/Container'
 import { ResourcePreviewArtwork } from './ResourcePreviewArtwork'
 
 /**
- * Prominent Featured Article spotlight below the Resources hero.
+ * Vibrant Featured Article spotlight below the Resources hero.
  */
 export function FeaturedArticleCard() {
   return (
     <section
       id="featured-resource"
-      className="scroll-mt-24 border-b border-border-subtle bg-white py-14 sm:py-16"
+      className="scroll-mt-24 border-b border-[#D5E6E1] bg-gradient-to-b from-[#E7F9F4] to-white py-14 sm:py-16"
     >
       <Container>
         <AnimatedReveal>
-          <article className="grid items-stretch overflow-hidden rounded-3xl border border-brand-turquoise/45 bg-gradient-to-br from-[#F4FCF9] via-white to-white shadow-[var(--shadow-card)] lg:grid-cols-12">
+          <article className="grid items-stretch overflow-hidden rounded-2xl border border-[#9FE8DC] bg-gradient-to-br from-[#F2FBF9] via-white to-[#EBF9F6] shadow-[0_16px_40px_-14px_rgba(2,53,60,0.14)] lg:grid-cols-12">
             <div className="lg:col-span-6">
               <ResourcePreviewArtwork
                 variant={FEATURED_ARTICLE.artwork}
@@ -30,17 +30,17 @@ export function FeaturedArticleCard() {
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <Badge tone="teal">
-                    <Sparkles className="h-3 w-3 text-brand-turquoise" aria-hidden="true" />
+                    <Sparkles className="h-3 w-3 text-[#3FD0C9]" aria-hidden="true" />
                     {FEATURED_ARTICLE.guideLabel}
                   </Badge>
-                  <Badge tone="mint">{FEATURED_ARTICLE.category}</Badge>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Badge tone="turquoise">{FEATURED_ARTICLE.category}</Badge>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+                    <Clock className="h-3.5 w-3.5 text-[#0B6E4F]" aria-hidden="true" />
                     {FEATURED_ARTICLE.readingTime}
                   </span>
                 </div>
 
-                <h2 className="text-2xl font-extrabold tracking-tight text-brand-deep-teal sm:text-3xl">
+                <h2 className="text-2xl font-bold tracking-tight text-[#02353C] sm:text-3xl">
                   {FEATURED_ARTICLE.title}
                 </h2>
 

@@ -133,10 +133,10 @@ export function UnsubscribePage() {
 
   return (
     <PageShell>
-      <section className="relative overflow-hidden border-b border-border-teal bg-brand-deep-teal py-14 text-[#F5F8F6] sm:py-18">
+      <section className="relative overflow-hidden border-b border-[#0F525C] bg-gradient-to-br from-[#02353C] via-[#054A54] to-[#0B6E4F] py-14 text-white sm:py-18">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(8,223,156,0.15),transparent_48%),radial-gradient(circle_at_12%_88%,rgba(11,33,25,0.9),transparent_45%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_18%,rgba(63,208,201,0.28),transparent_48%)]"
         />
         <Container className="relative space-y-5">
           <motion.div
@@ -146,10 +146,10 @@ export function UnsubscribePage() {
             className="max-w-3xl space-y-4"
           >
             <Badge tone="dark">Email Preferences • Newsletter Opt-Out</Badge>
-            <h1 className="text-4xl font-extrabold tracking-tight text-[#F5F8F6] sm:text-5xl">
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
               Unsubscribe from Newsletter Updates
             </h1>
-            <p className="text-base leading-relaxed text-[#A7B5AE] sm:text-lg">
+            <p className="text-base leading-relaxed text-[#D8F3EE] sm:text-lg">
               Manage your RAADAIL newsletter communications cleanly. Your email
               record is marked as unsubscribed so it will not be added back to
               marketing campaigns without your renewed explicit consent.
