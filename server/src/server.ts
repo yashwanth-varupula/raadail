@@ -26,11 +26,11 @@ async function startServer() {
   }
 
   const emailService = createEmailService(env)
-  const smtpStatus = await emailService.verifyConnection()
-  if (smtpStatus.verified) {
-    console.log(`[email] ${smtpStatus.message}`)
+  const emailStatus = await emailService.verifyConnection()
+  if (emailStatus.senderVerified) {
+    console.log(`[email] ${emailStatus.message}`)
   } else {
-    console.warn(`[email] ${smtpStatus.message}`)
+    console.warn(`[email] ${emailStatus.message}`)
   }
 
   const app = createApp(env, { emailService })

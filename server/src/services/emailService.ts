@@ -1,4 +1,3 @@
-import nodemailer, { type Transporter } from 'nodemailer'
 import type { AppEnv } from '../config/env.js'
 
 export interface EnquiryEmailPayload {
@@ -31,6 +30,8 @@ export type EmailErrorCode =
 export interface EmailVerificationResult {
   enabled: boolean
   configured: boolean
+  senderVerified: boolean
+  deliveryTested: boolean
   verified: boolean
   providerHost?: string
   fromEmail?: string
@@ -81,77 +82,133 @@ function sanitizeHeaderValue(value: string): string {
   return value.replace(/[\r\n]+/g, ' ').trim()
 }
 
-function redactSecrets(message: string): string {
-  return message
-    .replace(/xsmtpsib-[A-Za-z0-9-]+/gi, '[REDACTED_SMTP_KEY]')
+function redactSecrets(message: string, knownSecret?: string): string {
+  let sanitized = message
+    .replace(/xkeysib-[A-Za-z0-9._-]+/gi, '[REDACTED_BREVO_API_KEY]')
+    .replace(/xsmtpsib-[A-Za-z0-9._-]+/gi, '[REDACTED_SMTP_KEY]')
     .replace(/mongodb\+srv:\/\/[^\s]+/gi, '[REDACTED_MONGO_URI]')
+  if (knownSecret && knownSecret.length >= 6) {
+    sanitized = sanitized.split(knownSecret).join('[REDACTED_BREVO_API_KEY]')
+  }
+  return sanitized
 }
 
-function classifySmtpError(err: unknown): {
-  code: EmailErrorCode
-  safeMessage: string
-} {
-  const raw = err instanceof Error ? err.message : String(err ?? 'Unknown SMTP error')
-  const safeMessage = redactSecrets(raw)
+interface BrevoSendersResponse {
+  senders?: Array<{
+    id?: number
+    name?: string
+    email?: string
+    active?: boolean
+  }>
+}
+
+interface BrevoSendResponse {
+  messageId?: string
+  messageIds?: string[]
+  code?: string
+  message?: string
+}
+
+function classifyFetchException(
+  err: unknown,
+  knownSecret?: string,
+): { code: EmailErrorCode; safeMessage: string } {
+  const errName =
+    err instanceof Error ? err.name : typeof err === 'object' && err !== null && 'name' in err ? String((err as { name?: unknown }).name) : ''
+  const raw = err instanceof Error ? err.message : String(err ?? 'Unknown network error')
+  const safeMessage = redactSecrets(raw, knownSecret)
   const lower = safeMessage.toLowerCase()
 
-  const smtpCode =
+  const causeCode =
     typeof err === 'object' &&
     err !== null &&
-    'responseCode' in err &&
-    typeof (err as { responseCode?: unknown }).responseCode === 'number'
-      ? (err as { responseCode: number }).responseCode
-      : undefined
-
-  const nodeCode =
-    typeof err === 'object' &&
-    err !== null &&
-    'code' in err &&
-    typeof (err as { code?: unknown }).code === 'string'
-      ? (err as { code: string }).code
-      : ''
+    'cause' in err &&
+    typeof (err as { cause?: unknown }).cause === 'object' &&
+    (err as { cause?: unknown }).cause !== null &&
+    'code' in ((err as { cause: Record<string, unknown> }).cause)
+      ? String((err as { cause: { code?: unknown } }).cause.code ?? '')
+      : typeof err === 'object' &&
+          err !== null &&
+          'code' in err
+        ? String((err as { code?: unknown }).code ?? '')
+        : ''
 
   if (
-    smtpCode === 535 ||
-    nodeCode === 'EAUTH' ||
-    lower.includes('authentication failed') ||
-    lower.includes('invalid login') ||
-    lower.includes('535')
-  ) {
-    return {
-      code: 'AUTH_FAILED',
-      safeMessage:
-        'SMTP authentication failed. Verify SMTP_USER and SMTP_PASS in server/.env.',
-    }
-  }
-
-  if (
-    smtpCode === 550 ||
-    smtpCode === 553 ||
-    lower.includes('sender') ||
-    lower.includes('not verified') ||
-    lower.includes('not authorized')
-  ) {
-    return {
-      code: 'SENDER_NOT_VERIFIED',
-      safeMessage: `Sender validation failed (${safeMessage}). Confirm SMTP_FROM_EMAIL is verified in Brevo.`,
-    }
-  }
-
-  if (
-    nodeCode === 'ECONNECTION' ||
-    nodeCode === 'ETIMEDOUT' ||
-    nodeCode === 'ENOTFOUND'
+    errName === 'AbortError' ||
+    errName === 'TimeoutError' ||
+    lower.includes('aborted') ||
+    lower.includes('timed out') ||
+    lower.includes('timeout')
   ) {
     return {
       code: 'CONNECTION_FAILED',
-      safeMessage: `Unable to reach SMTP host (${nodeCode || 'connection error'}).`,
+      safeMessage: 'Brevo API request timed out (ETIMEDOUT).',
+    }
+  }
+
+  if (
+    causeCode === 'ETIMEDOUT' ||
+    causeCode === 'ECONNREFUSED' ||
+    causeCode === 'ECONNRESET' ||
+    causeCode === 'ENOTFOUND' ||
+    causeCode === 'EAI_AGAIN' ||
+    lower.includes('fetch failed') ||
+    lower.includes('network')
+  ) {
+    return {
+      code: 'CONNECTION_FAILED',
+      safeMessage: `Unable to reach Brevo API (${causeCode || 'network error'}).`,
     }
   }
 
   return {
     code: 'SEND_FAILED',
     safeMessage,
+  }
+}
+
+function classifyBrevoHttpError(
+  status: number,
+  bodyText: string,
+  senderEmail: string,
+  knownSecret?: string,
+): { code: EmailErrorCode; safeMessage: string } {
+  let apiMessage = bodyText
+  let apiCode = ''
+  try {
+    const parsed = JSON.parse(bodyText) as { code?: unknown; message?: unknown }
+    if (typeof parsed.code === 'string') apiCode = parsed.code
+    if (typeof parsed.message === 'string') apiMessage = parsed.message
+  } catch {
+    // Preserve raw text fallback when Brevo response is non-JSON.
+  }
+
+  const safeDetails = redactSecrets(apiMessage || `HTTP ${status}`, knownSecret).trim()
+  const lower = `${apiCode} ${safeDetails}`.toLowerCase()
+
+  if (status === 401 || status === 403) {
+    return {
+      code: 'AUTH_FAILED',
+      safeMessage:
+        'Brevo API authentication failed. Verify BREVO_API_KEY in server environment variables.',
+    }
+  }
+
+  if (
+    lower.includes('sender') ||
+    lower.includes('not verified') ||
+    lower.includes('not active') ||
+    lower.includes('not authorized')
+  ) {
+    return {
+      code: 'SENDER_NOT_VERIFIED',
+      safeMessage: `Brevo rejected sender ${senderEmail} (${safeDetails || `HTTP ${status}`}). Confirm the sender/domain is verified in Brevo.`,
+    }
+  }
+
+  return {
+    code: 'SEND_FAILED',
+    safeMessage: `Brevo API error (${status}${apiCode ? ` ${apiCode}` : ''}): ${safeDetails || 'Request failed'}`,
   }
 }
 
@@ -426,115 +483,353 @@ function renderNewsletterCampaignTemplate(
   }
 }
 
+export interface EmailServiceOptions {
+  fetchFn?: typeof fetch
+}
+
 /**
- * Creates a backend transactional email dispatcher backed by Nodemailer SMTP (e.g., Brevo).
+ * Creates a backend transactional email dispatcher backed by Brevo's HTTPS REST API.
  */
 export function createEmailService(
   env: AppEnv,
-  customTransporter?: Transporter,
+  options: EmailServiceOptions = {},
 ): EmailService {
-  const hasAllSmtpSettings = Boolean(
-    env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS && env.SMTP_FROM_EMAIL,
+  const fetchFn = options.fetchFn ?? globalThis.fetch
+  const apiKey = env.BREVO_API_KEY?.trim() || ''
+  const apiBaseUrl = (env.BREVO_API_BASE_URL || 'https://api.brevo.com/v3').replace(
+    /\/+$/,
+    '',
   )
+  const requestTimeoutMs = env.BREVO_REQUEST_TIMEOUT_MS ?? 10000
 
-  const transporter =
-    customTransporter ??
-    (env.EMAIL_ENABLED && hasAllSmtpSettings
-      ? nodemailer.createTransport({
-          host: env.SMTP_HOST,
-          port: env.SMTP_PORT,
-          secure: env.SMTP_SECURE,
-          auth: {
-            user: env.SMTP_USER,
-            pass: env.SMTP_PASS,
-          },
-          connectionTimeout: 10000,
-          greetingTimeout: 10000,
-          socketTimeout: 15000,
-        })
-      : null)
+  let providerHost = 'api.brevo.com'
+  try {
+    providerHost = new URL(apiBaseUrl).host || 'api.brevo.com'
+  } catch {
+    providerHost = 'api.brevo.com'
+  }
 
-  const senderEmail = env.SMTP_FROM_EMAIL || env.ENQUIRY_NOTIFICATION_EMAIL
-  const fromAddress = `"${sanitizeHeaderValue(env.SMTP_FROM_NAME)}" <${sanitizeHeaderValue(senderEmail)}>`
+  const senderEmail = (
+    env.SMTP_FROM_EMAIL || env.ENQUIRY_NOTIFICATION_EMAIL
+  ).trim()
+  const senderName = sanitizeHeaderValue(env.SMTP_FROM_NAME)
+  const isConfigured = Boolean(env.EMAIL_ENABLED && apiKey && env.SMTP_FROM_EMAIL)
 
-  let lastVerificationStatus: EmailVerificationResult = transporter
+  let lastVerificationStatus: EmailVerificationResult = isConfigured
     ? {
-        enabled: env.EMAIL_ENABLED || Boolean(customTransporter),
+        enabled: env.EMAIL_ENABLED,
         configured: true,
+        senderVerified: false,
+        deliveryTested: false,
         verified: false,
-        providerHost: env.SMTP_HOST,
+        providerHost,
         fromEmail: senderEmail,
-        message: 'SMTP transporter configured; verification pending.',
+        message:
+          'Brevo API key and sender configured; sender verification pending.',
       }
     : {
         enabled: env.EMAIL_ENABLED,
-        configured: hasAllSmtpSettings,
+        configured: false,
+        senderVerified: false,
+        deliveryTested: false,
         verified: false,
-        providerHost: env.SMTP_HOST,
+        providerHost,
         fromEmail: senderEmail,
         errorCode: 'NOT_CONFIGURED',
         message: env.EMAIL_ENABLED
-          ? 'SMTP settings are incomplete in server/.env.'
+          ? 'BREVO_API_KEY or SMTP_FROM_EMAIL is missing in server environment.'
           : 'Email delivery is disabled (EMAIL_ENABLED=false).',
       }
+
+  async function callBrevoApi<T>(
+    endpointPath: string,
+    method: 'GET' | 'POST',
+    body?: Record<string, unknown>,
+  ): Promise<
+    | { ok: true; data: T }
+    | { ok: false; errorCode: EmailErrorCode; safeMessage: string }
+  > {
+    if (!fetchFn) {
+      return {
+        ok: false,
+        errorCode: 'CONNECTION_FAILED',
+        safeMessage: 'Fetch implementation is unavailable in this runtime.',
+      }
+    }
+
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), requestTimeoutMs)
+
+    try {
+      const headers: Record<string, string> = {
+        accept: 'application/json',
+        'api-key': apiKey,
+      }
+      if (method === 'POST') {
+        headers['content-type'] = 'application/json'
+      }
+
+      const response = await fetchFn(`${apiBaseUrl}${endpointPath}`, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined,
+        signal: controller.signal,
+      })
+
+      const rawText = await response.text()
+      if (!response.ok) {
+        const classified = classifyBrevoHttpError(
+          response.status,
+          rawText,
+          senderEmail,
+          apiKey,
+        )
+        return {
+          ok: false,
+          errorCode: classified.code,
+          safeMessage: classified.safeMessage,
+        }
+      }
+
+      if (!rawText.trim()) {
+        return { ok: true, data: {} as T }
+      }
+
+      try {
+        return { ok: true, data: JSON.parse(rawText) as T }
+      } catch {
+        return { ok: true, data: {} as T }
+      }
+    } catch (err) {
+      const classified = classifyFetchException(err, apiKey)
+      return {
+        ok: false,
+        errorCode: classified.code,
+        safeMessage: classified.safeMessage,
+      }
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  async function verifyConnection(): Promise<EmailVerificationResult> {
+    if (!isConfigured) {
+      lastVerificationStatus = {
+        enabled: env.EMAIL_ENABLED,
+        configured: false,
+        senderVerified: false,
+        deliveryTested: false,
+        verified: false,
+        providerHost,
+        fromEmail: senderEmail,
+        errorCode: 'NOT_CONFIGURED',
+        message: env.EMAIL_ENABLED
+          ? 'BREVO_API_KEY or SMTP_FROM_EMAIL is missing.'
+          : 'Email delivery disabled (EMAIL_ENABLED=false).',
+      }
+      return lastVerificationStatus
+    }
+
+    const result = await callBrevoApi<BrevoSendersResponse>('/senders', 'GET')
+    if (!result.ok) {
+      console.error(
+        `[email] Brevo API verification failed (${result.errorCode}): ${result.safeMessage}`,
+      )
+      lastVerificationStatus = {
+        enabled: true,
+        configured: true,
+        senderVerified: false,
+        deliveryTested: lastVerificationStatus.deliveryTested,
+        verified: false,
+        providerHost,
+        fromEmail: senderEmail,
+        errorCode: result.errorCode,
+        message: result.safeMessage,
+      }
+      return lastVerificationStatus
+    }
+
+    const senders = Array.isArray(result.data.senders) ? result.data.senders : []
+    const matchedSender = senders.find(
+      (s) =>
+        typeof s.email === 'string' &&
+        s.email.trim().toLowerCase() === senderEmail.toLowerCase(),
+    )
+
+    if (!matchedSender || matchedSender.active !== true) {
+      const reason = matchedSender
+        ? `Brevo sender "${senderEmail}" exists in account but is not verified/active.`
+        : `Brevo sender "${senderEmail}" was not found among verified senders in Brevo.`
+      console.warn(`[email] ${reason}`)
+      lastVerificationStatus = {
+        enabled: true,
+        configured: true,
+        senderVerified: false,
+        deliveryTested: false,
+        verified: false,
+        providerHost,
+        fromEmail: senderEmail,
+        errorCode: 'SENDER_NOT_VERIFIED',
+        message: reason,
+      }
+      return lastVerificationStatus
+    }
+
+    lastVerificationStatus = {
+      enabled: true,
+      configured: true,
+      senderVerified: true,
+      deliveryTested: lastVerificationStatus.deliveryTested,
+      verified: lastVerificationStatus.deliveryTested,
+      providerHost,
+      fromEmail: senderEmail,
+      message: lastVerificationStatus.deliveryTested
+        ? `Brevo API sender "${senderEmail}" is verified and delivery has been tested.`
+        : `Brevo API sender "${senderEmail}" is verified; live delivery not yet tested.`,
+    }
+    return lastVerificationStatus
+  }
+
+  async function sendTransactionalEmail(params: {
+    toEmail: string
+    toName?: string
+    replyToEmail: string
+    replyToName?: string
+    subject: string
+    html: string
+    text: string
+    headers?: Record<string, string>
+  }): Promise<{
+    sent: boolean
+    messageId?: string
+    errorCode?: EmailErrorCode
+    reason?: string
+  }> {
+    if (!isConfigured) {
+      return {
+        sent: false,
+        errorCode: 'NOT_CONFIGURED',
+        reason: lastVerificationStatus.message,
+      }
+    }
+
+    // Never assume the sender address is verified; check Brevo sender verification first.
+    if (!lastVerificationStatus.senderVerified) {
+      const check = await verifyConnection()
+      if (!check.senderVerified) {
+        return {
+          sent: false,
+          errorCode: check.errorCode ?? 'SENDER_NOT_VERIFIED',
+          reason: check.message,
+        }
+      }
+    }
+
+    const payload: Record<string, unknown> = {
+      sender: {
+        name: senderName,
+        email: sanitizeHeaderValue(senderEmail),
+      },
+      to: [
+        {
+          email: sanitizeHeaderValue(params.toEmail),
+          ...(params.toName ? { name: sanitizeHeaderValue(params.toName) } : {}),
+        },
+      ],
+      replyTo: {
+        email: sanitizeHeaderValue(params.replyToEmail),
+        ...(params.replyToName
+          ? { name: sanitizeHeaderValue(params.replyToName) }
+          : {}),
+      },
+      subject: sanitizeHeaderValue(params.subject),
+      htmlContent: params.html,
+      textContent: params.text,
+    }
+
+    if (params.headers && Object.keys(params.headers).length > 0) {
+      payload.headers = params.headers
+    }
+
+    const response = await callBrevoApi<BrevoSendResponse>(
+      '/smtp/email',
+      'POST',
+      payload,
+    )
+
+    if (!response.ok) {
+      if (
+        response.errorCode === 'AUTH_FAILED' ||
+        response.errorCode === 'SENDER_NOT_VERIFIED'
+      ) {
+        lastVerificationStatus = {
+          ...lastVerificationStatus,
+          senderVerified: false,
+          verified: false,
+          errorCode: response.errorCode,
+          message: response.safeMessage,
+        }
+      }
+      return {
+        sent: false,
+        errorCode: response.errorCode,
+        reason: response.safeMessage,
+      }
+    }
+
+    const messageId =
+      typeof response.data.messageId === 'string'
+        ? response.data.messageId
+        : Array.isArray(response.data.messageIds) &&
+            typeof response.data.messageIds[0] === 'string'
+          ? response.data.messageIds[0]
+          : undefined
+
+    lastVerificationStatus = {
+      enabled: true,
+      configured: true,
+      senderVerified: true,
+      deliveryTested: true,
+      verified: true,
+      providerHost,
+      fromEmail: senderEmail,
+      message: `Brevo API sender "${senderEmail}" is verified and delivery succeeded.`,
+    }
+
+    return {
+      sent: true,
+      messageId,
+    }
+  }
 
   return {
     getVerificationStatus(): EmailVerificationResult {
       return lastVerificationStatus
     },
 
-    async verifyConnection(): Promise<EmailVerificationResult> {
-      if (!transporter) {
-        lastVerificationStatus = {
-          enabled: env.EMAIL_ENABLED,
-          configured: hasAllSmtpSettings,
-          verified: false,
-          providerHost: env.SMTP_HOST,
-          fromEmail: senderEmail,
-          errorCode: 'NOT_CONFIGURED',
-          message: env.EMAIL_ENABLED
-            ? 'SMTP_USER, SMTP_PASS, SMTP_HOST, or SMTP_FROM_EMAIL is missing.'
-            : 'Email transport disabled (EMAIL_ENABLED=false).',
-        }
-        return lastVerificationStatus
-      }
-
-      try {
-        await transporter.verify()
-        lastVerificationStatus = {
-          enabled: true,
-          configured: true,
-          verified: true,
-          providerHost: env.SMTP_HOST,
-          fromEmail: senderEmail,
-          message: `SMTP connection verified for ${env.SMTP_HOST ?? 'configured transport'}.`,
-        }
-        return lastVerificationStatus
-      } catch (err) {
-        const classified = classifySmtpError(err)
-        console.error(`[email] SMTP verification failed (${classified.code}): ${classified.safeMessage}`)
-        lastVerificationStatus = {
-          enabled: true,
-          configured: true,
-          verified: false,
-          providerHost: env.SMTP_HOST,
-          fromEmail: senderEmail,
-          errorCode: classified.code,
-          message: classified.safeMessage,
-        }
-        return lastVerificationStatus
-      }
-    },
+    verifyConnection,
 
     async sendEnquiryEmails(
       payload: EnquiryEmailPayload,
     ): Promise<EnquiryEmailResult> {
-      if (!transporter) {
+      if (!isConfigured) {
         return {
           customerAckSent: false,
           teamAlertSent: false,
           errorCode: 'NOT_CONFIGURED',
           reason: lastVerificationStatus.message,
+        }
+      }
+
+      if (!lastVerificationStatus.senderVerified) {
+        const check = await verifyConnection()
+        if (!check.senderVerified) {
+          return {
+            customerAckSent: false,
+            teamAlertSent: false,
+            errorCode: check.errorCode ?? 'SENDER_NOT_VERIFIED',
+            reason: check.message,
+          }
         }
       }
 
@@ -546,48 +841,48 @@ export function createEmailService(
       let firstErrorCode: EmailErrorCode | undefined
       const errors: string[] = []
 
-      try {
-        const info = await transporter.sendMail({
-          from: fromAddress,
-          to: payload.email,
-          replyTo: env.ENQUIRY_NOTIFICATION_EMAIL,
-          subject: customerTemplate.subject,
-          html: customerTemplate.html,
-          text: customerTemplate.text,
-        })
+      const customerResult = await sendTransactionalEmail({
+        toEmail: payload.email,
+        toName: payload.fullName,
+        replyToEmail: env.ENQUIRY_NOTIFICATION_EMAIL,
+        replyToName: senderName,
+        subject: customerTemplate.subject,
+        html: customerTemplate.html,
+        text: customerTemplate.text,
+      })
+      if (customerResult.sent) {
         customerAckSent = true
         console.log(
-          `[email] Enquiry customer ack accepted by SMTP: messageId=${info.messageId}`,
+          `[email] Enquiry customer ack accepted by Brevo API: messageId=${customerResult.messageId ?? 'accepted'}`,
         )
-      } catch (err) {
-        const classified = classifySmtpError(err)
-        firstErrorCode = firstErrorCode ?? classified.code
+      } else {
+        firstErrorCode = firstErrorCode ?? customerResult.errorCode
         console.error(
-          `[email] Enquiry customer acknowledgement error (${classified.code}): ${classified.safeMessage}`,
+          `[email] Enquiry customer acknowledgement error (${customerResult.errorCode ?? 'SEND_FAILED'}): ${customerResult.reason}`,
         )
-        errors.push(`Customer acknowledgement failed: ${classified.safeMessage}`)
+        errors.push(`Customer acknowledgement failed: ${customerResult.reason}`)
       }
 
-      try {
-        const info = await transporter.sendMail({
-          from: fromAddress,
-          to: env.ENQUIRY_NOTIFICATION_EMAIL,
-          replyTo: payload.email,
-          subject: teamTemplate.subject,
-          html: teamTemplate.html,
-          text: teamTemplate.text,
-        })
+      const teamResult = await sendTransactionalEmail({
+        toEmail: env.ENQUIRY_NOTIFICATION_EMAIL,
+        toName: senderName,
+        replyToEmail: payload.email,
+        replyToName: payload.fullName,
+        subject: teamTemplate.subject,
+        html: teamTemplate.html,
+        text: teamTemplate.text,
+      })
+      if (teamResult.sent) {
         teamAlertSent = true
         console.log(
-          `[email] Enquiry team alert accepted by SMTP: messageId=${info.messageId}`,
+          `[email] Enquiry team alert accepted by Brevo API: messageId=${teamResult.messageId ?? 'accepted'}`,
         )
-      } catch (err) {
-        const classified = classifySmtpError(err)
-        firstErrorCode = firstErrorCode ?? classified.code
+      } else {
+        firstErrorCode = firstErrorCode ?? teamResult.errorCode
         console.error(
-          `[email] Enquiry team notification error (${classified.code}): ${classified.safeMessage}`,
+          `[email] Enquiry team notification error (${teamResult.errorCode ?? 'SEND_FAILED'}): ${teamResult.reason}`,
         )
-        errors.push(`Team notification failed: ${classified.safeMessage}`)
+        errors.push(`Team notification failed: ${teamResult.reason}`)
       }
 
       return {
@@ -602,41 +897,34 @@ export function createEmailService(
       email: string,
       unsubscribeUrl?: string,
     ): Promise<{ sent: boolean; errorCode?: EmailErrorCode; reason?: string }> {
-      if (!transporter) {
-        return {
-          sent: false,
-          errorCode: 'NOT_CONFIGURED',
-          reason: lastVerificationStatus.message,
-        }
-      }
-
       const targetUnsubscribeUrl =
         unsubscribeUrl || `${env.publicSiteUrl}/unsubscribe`
       const template = renderNewsletterTemplate(email, targetUnsubscribeUrl)
-      try {
-        await transporter.sendMail({
-          from: fromAddress,
-          to: email,
-          replyTo: env.ENQUIRY_NOTIFICATION_EMAIL,
-          headers: {
-            'List-Unsubscribe': `<${sanitizeHeaderValue(targetUnsubscribeUrl)}>`,
-          },
-          subject: template.subject,
-          html: template.html,
-          text: template.text,
-        })
-        return { sent: true }
-      } catch (err) {
-        const classified = classifySmtpError(err)
+      const result = await sendTransactionalEmail({
+        toEmail: email,
+        replyToEmail: env.ENQUIRY_NOTIFICATION_EMAIL,
+        replyToName: senderName,
+        headers: {
+          'List-Unsubscribe': `<${sanitizeHeaderValue(targetUnsubscribeUrl)}>`,
+        },
+        subject: template.subject,
+        html: template.html,
+        text: template.text,
+      })
+      if (!result.sent) {
         console.error(
-          `[email] Newsletter confirmation error (${classified.code}): ${classified.safeMessage}`,
+          `[email] Newsletter confirmation error (${result.errorCode ?? 'SEND_FAILED'}): ${result.reason}`,
         )
         return {
           sent: false,
-          errorCode: classified.code,
-          reason: classified.safeMessage,
+          errorCode: result.errorCode,
+          reason: result.reason,
         }
       }
+      console.log(
+        `[email] Newsletter confirmation accepted by Brevo API: messageId=${result.messageId ?? 'accepted'}`,
+      )
+      return { sent: true }
     },
 
     async sendNewsletterCampaignEmail(
@@ -650,39 +938,29 @@ export function createEmailService(
         }
       }
 
-      if (!transporter) {
-        return {
-          sent: false,
-          errorCode: 'NOT_CONFIGURED',
-          reason: lastVerificationStatus.message,
-        }
-      }
-
       const template = renderNewsletterCampaignTemplate(payload)
-      try {
-        await transporter.sendMail({
-          from: fromAddress,
-          to: payload.email,
-          replyTo: env.ENQUIRY_NOTIFICATION_EMAIL,
-          headers: {
-            'List-Unsubscribe': `<${sanitizeHeaderValue(payload.unsubscribeUrl)}>`,
-          },
-          subject: template.subject,
-          html: template.html,
-          text: template.text,
-        })
-        return { sent: true }
-      } catch (err) {
-        const classified = classifySmtpError(err)
+      const result = await sendTransactionalEmail({
+        toEmail: payload.email,
+        replyToEmail: env.ENQUIRY_NOTIFICATION_EMAIL,
+        replyToName: senderName,
+        headers: {
+          'List-Unsubscribe': `<${sanitizeHeaderValue(payload.unsubscribeUrl)}>`,
+        },
+        subject: template.subject,
+        html: template.html,
+        text: template.text,
+      })
+      if (!result.sent) {
         console.error(
-          `[email] Newsletter campaign send error (${classified.code}): ${classified.safeMessage}`,
+          `[email] Newsletter campaign send error (${result.errorCode ?? 'SEND_FAILED'}): ${result.reason}`,
         )
         return {
           sent: false,
-          errorCode: classified.code,
-          reason: classified.safeMessage,
+          errorCode: result.errorCode,
+          reason: result.reason,
         }
       }
+      return { sent: true }
     },
   }
 }

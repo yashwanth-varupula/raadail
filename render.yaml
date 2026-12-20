@@ -16,12 +16,6 @@ services:
         value: https://raadail.com,https://www.raadail.com,https://raadail.vercel.app
       - key: EMAIL_ENABLED
         value: "true"
-      - key: SMTP_HOST
-        value: smtp-relay.brevo.com
-      - key: SMTP_PORT
-        value: 587
-      - key: SMTP_SECURE
-        value: "false"
       - key: SMTP_FROM_NAME
         value: RAADAIL – IT Services & Business Solutions
       - key: SMTP_FROM_EMAIL
@@ -38,7 +32,5 @@ services:
         value: 20
       - key: MONGODB_URI
         sync: false
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
+      - key: BREVO_API_KEY
         sync: false

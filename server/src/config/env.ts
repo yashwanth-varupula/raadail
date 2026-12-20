@@ -37,14 +37,18 @@ const EnvSchema = z
       .enum(['true', 'false'])
       .default('false')
       .transform((v) => v === 'true'),
-    SMTP_HOST: z.string().trim().optional(),
-    SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
-    SMTP_SECURE: z
-      .enum(['true', 'false'])
-      .default('false')
-      .transform((v) => v === 'true'),
-    SMTP_USER: z.string().trim().optional(),
-    SMTP_PASS: z.string().optional(),
+    BREVO_API_KEY: z.string().trim().optional(),
+    BREVO_API_BASE_URL: z
+      .string()
+      .trim()
+      .url()
+      .default('https://api.brevo.com/v3'),
+    BREVO_REQUEST_TIMEOUT_MS: z.coerce
+      .number()
+      .int()
+      .min(1000)
+      .max(60000)
+      .default(10000),
     SMTP_FROM_NAME: z
       .string()
       .trim()
@@ -107,9 +111,7 @@ const EnvSchema = z
 
     if (data.EMAIL_ENABLED) {
       const requiredEmailFields: Array<[keyof typeof data, string]> = [
-        ['SMTP_HOST', 'SMTP_HOST is required when EMAIL_ENABLED=true'],
-        ['SMTP_USER', 'SMTP_USER is required when EMAIL_ENABLED=true'],
-        ['SMTP_PASS', 'SMTP_PASS is required when EMAIL_ENABLED=true'],
+        ['BREVO_API_KEY', 'BREVO_API_KEY is required when EMAIL_ENABLED=true'],
         ['SMTP_FROM_EMAIL', 'SMTP_FROM_EMAIL is required when EMAIL_ENABLED=true'],
       ]
       for (const [key, msg] of requiredEmailFields) {
@@ -118,6 +120,25 @@ const EnvSchema = z
             code: z.ZodIssueCode.custom,
             path: [key],
             message: msg,
+          })
+        }
+      }
+
+      if (data.NODE_ENV === 'production') {
+        try {
+          const brevoUrl = new URL(data.BREVO_API_BASE_URL)
+          if (brevoUrl.protocol !== 'https:') {
+            ctx.addIssue({
+              code: z.ZodIssueCode.custom,
+              path: ['BREVO_API_BASE_URL'],
+              message: 'BREVO_API_BASE_URL must use HTTPS in production.',
+            })
+          }
+        } catch {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            path: ['BREVO_API_BASE_URL'],
+            message: 'BREVO_API_BASE_URL must be a valid HTTPS URL.',
           })
         }
       }

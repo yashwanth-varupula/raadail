@@ -9,9 +9,10 @@ export function createHealthRouter(
 
   router.get('/', async (req, res) => {
     const databaseConnected = isDbReady()
-    const verifyLiveSmtp = req.query.verifySmtp === 'true'
+    const verifyLiveEmail =
+      req.query.verifyEmail === 'true' || req.query.verifySmtp === 'true'
     const emailStatus = emailService
-      ? verifyLiveSmtp
+      ? verifyLiveEmail
         ? await emailService.verifyConnection()
         : emailService.getVerificationStatus()
       : undefined
@@ -24,7 +25,10 @@ export function createHealthRouter(
         ? {
             enabled: emailStatus.enabled,
             configured: emailStatus.configured,
+            senderVerified: emailStatus.senderVerified,
+            deliveryTested: emailStatus.deliveryTested,
             verified: emailStatus.verified,
+            provider: emailStatus.providerHost,
             errorCode: emailStatus.errorCode,
           }
         : undefined,

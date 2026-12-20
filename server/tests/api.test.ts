@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import type { AddressInfo } from 'node:net'
 import { afterEach, describe, it } from 'node:test'
-import type { Transporter } from 'nodemailer'
 import { createApp } from '../src/app.js'
 import { loadEnv } from '../src/config/env.js'
 import type { EnquiryStore, StoredEnquiryRecord } from '../src/routes/enquiryRoutes.js'
@@ -158,11 +157,16 @@ function createMockEmailService(
       return {
         enabled: true,
         configured: true,
+        senderVerified: mode === 'succeed',
+        deliveryTested: mode === 'succeed',
         verified: mode === 'succeed',
-        providerHost: 'smtp-relay.brevo.com',
+        providerHost: 'api.brevo.com',
         fromEmail: 'contact@raadail.com',
         errorCode: mode === 'fail' ? 'AUTH_FAILED' : undefined,
-        message: mode === 'fail' ? 'Simulated SMTP failure' : 'SMTP verified',
+        message:
+          mode === 'fail'
+            ? 'Simulated Brevo API failure'
+            : 'Brevo API sender verified and delivery tested',
       }
     },
     async verifyConnection() {
@@ -489,89 +493,270 @@ describe('RAADAIL Backend API Integration Tests', () => {
     assert.equal(sub.status, 503)
   })
 
-  it('verifies SMTP transport states, redacts secrets, and renders all required team email fields', async () => {
+  it('verifies Brevo HTTPS API states, distinguishes health flags, redacts API keys, and renders team email fields', async () => {
     const baseEnv = loadEnv({
       NODE_ENV: 'test',
       PORT: '5001',
       EMAIL_ENABLED: 'true',
-      SMTP_HOST: 'smtp-relay.brevo.com',
-      SMTP_PORT: '587',
-      SMTP_USER: 'test-login@smtp-brevo.com',
-      SMTP_PASS: 'xsmtpsib-secret-test-key-1234',
+      BREVO_API_KEY: 'xkeysib-secret-test-key-1234',
+      BREVO_REQUEST_TIMEOUT_MS: '1500',
       SMTP_FROM_NAME: 'RAADAIL – IT Services & Business Solutions',
       SMTP_FROM_EMAIL: 'contact@raadail.com',
       ENQUIRY_NOTIFICATION_EMAIL: 'contact@raadail.com',
     })
 
-    const sentMailCalls: Array<Record<string, unknown>> = []
-    const stubTransporter = {
-      async verify() {
-        return true
-      },
-      async sendMail(mail: Record<string, unknown>) {
-        sentMailCalls.push(mail)
-        return { messageId: 'msg-1' }
-      },
-    } as unknown as Transporter
+    const apiRequests: Array<{
+      url: string
+      method: string
+      headers: Record<string, string>
+      body?: Record<string, unknown>
+    }> = []
 
-    const emailService = createEmailService(baseEnv, stubTransporter)
-    const verifyOk = await emailService.verifyConnection()
-    assert.equal(verifyOk.verified, true)
-    assert.equal(verifyOk.fromEmail, 'contact@raadail.com')
+    const mockFetch: typeof fetch = async (input, init) => {
+      const url = typeof input === 'string' ? input : input.toString()
+      const method = init?.method ?? 'GET'
+      const headers = (init?.headers ?? {}) as Record<string, string>
+      const body =
+        typeof init?.body === 'string'
+          ? (JSON.parse(init.body) as Record<string, unknown>)
+          : undefined
+      apiRequests.push({ url, method, headers, body })
 
-    const submittedAt = new Date('2026-12-15T12:00:00.000Z')
-    const sent = await emailService.sendEnquiryEmails({
-      id: 'enq_test_99',
-      ...VALID_ENQUIRY,
-      submittedAt,
-    })
-    assert.equal(sent.customerAckSent, true)
-    assert.equal(sent.teamAlertSent, true)
-    assert.equal(sentMailCalls.length, 2)
-    assert.equal(sentMailCalls[0].to, 'aarav@example.com')
-    assert.equal(sentMailCalls[1].to, 'contact@raadail.com')
+      if (url.endsWith('/senders') && method === 'GET') {
+        return new Response(
+          JSON.stringify({
+            senders: [
+              { id: 1, name: 'RAADAIL', email: 'contact@raadail.com', active: true },
+            ],
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        )
+      }
 
-    const teamHtml = String(sentMailCalls[1].html)
-    const teamText = String(sentMailCalls[1].text)
-    for (const needle of [
-      'enq_test_99',
-      'Aarav Sharma',
-      'aarav@example.com',
-      '+91 98765 43210',
-      'Coastal Systems',
-      'Web Development',
-      '₹1,00,000–₹5,00,000',
-      'Email',
-      '2026-12-15T12:00:00.000Z',
-    ]) {
-      assert.ok(teamHtml.includes(needle), `Missing ${needle} in HTML team email`)
-      assert.ok(teamText.includes(needle), `Missing ${needle} in text team email`)
+      if (url.endsWith('/smtp/email') && method === 'POST') {
+        return new Response(
+          JSON.stringify({ messageId: '<msg-brevo-1@brevo.com>' }),
+          { status: 201, headers: { 'content-type': 'application/json' } },
+        )
+      }
+
+      return new Response('Not Found', { status: 404 })
     }
 
+    const emailService = createEmailService(baseEnv, { fetchFn: mockFetch })
+
+    // 1. Merely having BREVO_API_KEY sets configured=true, NOT senderVerified or deliveryTested
+    const initial = emailService.getVerificationStatus()
+    assert.equal(initial.configured, true)
+    assert.equal(initial.senderVerified, false)
+    assert.equal(initial.deliveryTested, false)
+    assert.equal(initial.verified, false)
+
+    // 2. Startup sender verification sets senderVerified=true, while deliveryTested stays false
+    const verifyOk = await emailService.verifyConnection()
+    assert.equal(verifyOk.configured, true)
+    assert.equal(verifyOk.senderVerified, true)
+    assert.equal(verifyOk.deliveryTested, false)
+    assert.equal(verifyOk.verified, false)
+    assert.equal(verifyOk.fromEmail, 'contact@raadail.com')
+    assert.equal(apiRequests[0].url, 'https://api.brevo.com/v3/senders')
+    assert.equal(apiRequests[0].headers['api-key'], 'xkeysib-secret-test-key-1234')
+
+    // Health endpoint exposes distinct configured / senderVerified / deliveryTested / verified flags
+    const stores = createInMemoryStores()
+    const healthApp = createApp(baseEnv, {
+      enquiryStore: stores.enquiryStore,
+      newsletterStore: stores.newsletterStore,
+      emailService,
+      isDbReady: () => true,
+      enableRateLimiting: false,
+    })
+    const server = await new Promise<ReturnType<typeof healthApp.listen>>((resolve) => {
+      const s = healthApp.listen(0, () => resolve(s))
+    })
+    try {
+      const port = (server.address() as AddressInfo).port
+      const h1 = await fetch(`http://127.0.0.1:${port}/api/health`)
+      const h1Json = (await h1.json()) as {
+        email: {
+          configured: boolean
+          senderVerified: boolean
+          deliveryTested: boolean
+          verified: boolean
+        }
+      }
+      assert.equal(h1Json.email.configured, true)
+      assert.equal(h1Json.email.senderVerified, true)
+      assert.equal(h1Json.email.deliveryTested, false)
+      assert.equal(h1Json.email.verified, false)
+
+      // 3. Real send via POST /v3/smtp/email transitions deliveryTested=true and verified=true
+      const submittedAt = new Date('2026-12-15T12:00:00.000Z')
+      const sent = await emailService.sendEnquiryEmails({
+        id: 'enq_test_99',
+        ...VALID_ENQUIRY,
+        submittedAt,
+      })
+      assert.equal(sent.customerAckSent, true)
+      assert.equal(sent.teamAlertSent, true)
+
+      const postCalls = apiRequests.filter((r) => r.method === 'POST')
+      assert.equal(postCalls.length, 2)
+      assert.equal(postCalls[0].url, 'https://api.brevo.com/v3/smtp/email')
+      assert.equal(postCalls[0].headers['api-key'], 'xkeysib-secret-test-key-1234')
+      assert.deepEqual(postCalls[0].body?.to, [
+        { email: 'aarav@example.com', name: 'Aarav Sharma' },
+      ])
+      assert.deepEqual(postCalls[1].body?.to, [
+        {
+          email: 'contact@raadail.com',
+          name: 'RAADAIL – IT Services & Business Solutions',
+        },
+      ])
+
+      const teamHtml = String(postCalls[1].body?.htmlContent)
+      const teamText = String(postCalls[1].body?.textContent)
+      for (const needle of [
+        'enq_test_99',
+        'Aarav Sharma',
+        'aarav@example.com',
+        '+91 98765 43210',
+        'Coastal Systems',
+        'Web Development',
+        '₹1,00,000–₹5,00,000',
+        'Email',
+        '2026-12-15T12:00:00.000Z',
+      ]) {
+        assert.ok(teamHtml.includes(needle), `Missing ${needle} in HTML team email`)
+        assert.ok(teamText.includes(needle), `Missing ${needle} in text team email`)
+      }
+
+      const h2 = await fetch(`http://127.0.0.1:${port}/api/health`)
+      const h2Json = (await h2.json()) as {
+        email: {
+          configured: boolean
+          senderVerified: boolean
+          deliveryTested: boolean
+          verified: boolean
+        }
+      }
+      assert.equal(h2Json.email.configured, true)
+      assert.equal(h2Json.email.senderVerified, true)
+      assert.equal(h2Json.email.deliveryTested, true)
+      assert.equal(h2Json.email.verified, true)
+    } finally {
+      await new Promise<void>((resolve, reject) =>
+        server.close((err) => (err ? reject(err) : resolve())),
+      )
+    }
+
+    // 4. Auth failure (401 Unauthorized) sets AUTH_FAILED and never leaks BREVO_API_KEY
     const authFailService = createEmailService(baseEnv, {
-      async verify() {
-        throw Object.assign(
-          new Error('535 5.7.8 Authentication failed for xsmtpsib-secret-test-key-1234'),
-          { responseCode: 535 },
-        )
-      },
-      async sendMail() {
-        throw Object.assign(new Error('550 Sender address not verified'), {
-          responseCode: 550,
+      fetchFn: async () =>
+        new Response(
+          JSON.stringify({
+            code: 'unauthorized',
+            message: 'Key not found: xkeysib-secret-test-key-1234',
+          }),
+          { status: 401, headers: { 'content-type': 'application/json' } },
+        ),
+    })
+    const authFailStatus = await authFailService.verifyConnection()
+    assert.equal(authFailStatus.senderVerified, false)
+    assert.equal(authFailStatus.verified, false)
+    assert.equal(authFailStatus.errorCode, 'AUTH_FAILED')
+    assert.ok(!authFailStatus.message.includes('xkeysib-'))
+
+    // 5. Unverified sender blocks POST /v3/smtp/email calls before attempting delivery
+    let attemptedSendWhenUnverified = false
+    const unverifiedSenderService = createEmailService(baseEnv, {
+      fetchFn: async (input) => {
+        const url = typeof input === 'string' ? input : input.toString()
+        if (url.endsWith('/senders')) {
+          return new Response(
+            JSON.stringify({
+              senders: [
+                { id: 1, name: 'RAADAIL', email: 'contact@raadail.com', active: false },
+              ],
+            }),
+            { status: 200, headers: { 'content-type': 'application/json' } },
+          )
+        }
+        attemptedSendWhenUnverified = true
+        return new Response(JSON.stringify({ messageId: 'should-not-happen' }), {
+          status: 201,
         })
       },
-    } as unknown as Transporter)
-
-    const verifyAuthFail = await authFailService.verifyConnection()
-    assert.equal(verifyAuthFail.verified, false)
-    assert.equal(verifyAuthFail.errorCode, 'AUTH_FAILED')
-    assert.ok(!verifyAuthFail.message.includes('xsmtpsib-'))
-
-    const senderFail = await authFailService.sendNewsletterConfirmation(
+    })
+    const unverifiedRes = await unverifiedSenderService.sendNewsletterConfirmation(
       'sub@example.com',
     )
-    assert.equal(senderFail.sent, false)
-    assert.equal(senderFail.errorCode, 'SENDER_NOT_VERIFIED')
+    assert.equal(unverifiedRes.sent, false)
+    assert.equal(unverifiedRes.errorCode, 'SENDER_NOT_VERIFIED')
+    assert.equal(attemptedSendWhenUnverified, false)
+
+    // 6. API error (e.g., 400 / 500) returns SEND_FAILED safely
+    const apiErrorService = createEmailService(baseEnv, {
+      fetchFn: async (input) => {
+        const url = typeof input === 'string' ? input : input.toString()
+        if (url.endsWith('/senders')) {
+          return new Response(
+            JSON.stringify({
+              senders: [{ email: 'contact@raadail.com', active: true }],
+            }),
+            { status: 200 },
+          )
+        }
+        return new Response(
+          JSON.stringify({
+            code: 'invalid_parameter',
+            message: 'Daily sending limit reached for xkeysib-secret-test-key-1234',
+          }),
+          { status: 429 },
+        )
+      },
+    })
+    const apiErrRes = await apiErrorService.sendNewsletterConfirmation('sub@example.com')
+    assert.equal(apiErrRes.sent, false)
+    assert.equal(apiErrRes.errorCode, 'SEND_FAILED')
+    assert.ok(!String(apiErrRes.reason).includes('xkeysib-'))
+
+    // 7. Network timeout / connection error returns CONNECTION_FAILED cleanly
+    const timeoutService = createEmailService(baseEnv, {
+      fetchFn: async (_input, init) =>
+        new Promise((_resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            const abortErr = new Error('The operation was aborted due to timeout')
+            abortErr.name = 'AbortError'
+            reject(abortErr)
+          })
+        }),
+    })
+    const timeoutEnv = loadEnv({
+      NODE_ENV: 'test',
+      PORT: '5001',
+      EMAIL_ENABLED: 'true',
+      BREVO_API_KEY: 'xkeysib-secret-test-key-1234',
+      BREVO_REQUEST_TIMEOUT_MS: '1000',
+      SMTP_FROM_NAME: 'RAADAIL – IT Services & Business Solutions',
+      SMTP_FROM_EMAIL: 'contact@raadail.com',
+      ENQUIRY_NOTIFICATION_EMAIL: 'contact@raadail.com',
+    })
+    void timeoutEnv
+    const timeoutVerify = await timeoutService.verifyConnection()
+    assert.equal(timeoutVerify.senderVerified, false)
+    assert.equal(timeoutVerify.errorCode, 'CONNECTION_FAILED')
+
+    const networkErrService = createEmailService(baseEnv, {
+      fetchFn: async () => {
+        const err = new Error('fetch failed') as Error & { cause?: { code: string } }
+        err.cause = { code: 'ETIMEDOUT' }
+        throw err
+      },
+    })
+    const networkRes = await networkErrService.sendNewsletterConfirmation('sub@example.com')
+    assert.equal(networkRes.sent, false)
+    assert.equal(networkRes.errorCode, 'CONNECTION_FAILED')
   })
 
   it('supports secure token unsubscribe, idempotency, consent-guarded re-subscribe, and campaign unsubscribe links', async () => {
@@ -701,24 +886,33 @@ describe('RAADAIL Backend API Integration Tests', () => {
       NODE_ENV: 'test',
       PORT: '5001',
       EMAIL_ENABLED: 'true',
-      SMTP_HOST: 'smtp-relay.brevo.com',
-      SMTP_PORT: '587',
-      SMTP_USER: 'test-login@smtp-brevo.com',
-      SMTP_PASS: 'xsmtpsib-secret-test-key-1234',
+      BREVO_API_KEY: 'xkeysib-secret-test-key-1234',
       SMTP_FROM_NAME: 'RAADAIL – IT Services & Business Solutions',
       SMTP_FROM_EMAIL: 'contact@raadail.com',
       ENQUIRY_NOTIFICATION_EMAIL: 'contact@raadail.com',
     })
     const sentMailCalls: Array<Record<string, unknown>> = []
     const realEmailService = createEmailService(testEnv, {
-      async verify() {
-        return true
+      fetchFn: async (input, init) => {
+        const url = typeof input === 'string' ? input : input.toString()
+        if (url.endsWith('/senders')) {
+          return new Response(
+            JSON.stringify({
+              senders: [{ email: 'contact@raadail.com', active: true }],
+            }),
+            { status: 200 },
+          )
+        }
+        const parsedBody = JSON.parse(String(init?.body ?? '{}')) as Record<
+          string,
+          unknown
+        >
+        sentMailCalls.push(parsedBody)
+        return new Response(JSON.stringify({ messageId: 'msg-unsub' }), {
+          status: 201,
+        })
       },
-      async sendMail(mail: Record<string, unknown>) {
-        sentMailCalls.push(mail)
-        return { messageId: 'msg-unsub' }
-      },
-    } as unknown as Transporter)
+    })
 
     const tokenUrl = buildUnsubscribeUrl(
       'https://raadail.example',
@@ -749,8 +943,8 @@ describe('RAADAIL Backend API Integration Tests', () => {
     assert.equal(blockedRealCampaign.skipped, true)
     assert.equal(sentMailCalls.length, 2)
     for (const mail of sentMailCalls) {
-      assert.ok(String(mail.html).includes(tokenUrl))
-      assert.ok(String(mail.text).includes(tokenUrl))
+      assert.ok(String(mail.htmlContent).includes(tokenUrl))
+      assert.ok(String(mail.textContent).includes(tokenUrl))
       assert.deepEqual(mail.headers, { 'List-Unsubscribe': `<${tokenUrl}>` })
     }
 
@@ -781,6 +975,32 @@ describe('RAADAIL Backend API Integration Tests', () => {
           CORS_ORIGINS: '*',
         }),
       /CORS_ORIGINS/,
+    )
+    assert.throws(
+      () =>
+        loadEnv({
+          NODE_ENV: 'production',
+          MONGODB_URI: 'mongodb+srv://user:pass@cluster.mongodb.net/raadail',
+          SITE_URL: 'https://raadail.com',
+          CORS_ORIGINS: 'https://raadail.com',
+          EMAIL_ENABLED: 'true',
+          SMTP_FROM_EMAIL: 'contact@raadail.com',
+        }),
+      /BREVO_API_KEY/,
+    )
+    assert.throws(
+      () =>
+        loadEnv({
+          NODE_ENV: 'production',
+          MONGODB_URI: 'mongodb+srv://user:pass@cluster.mongodb.net/raadail',
+          SITE_URL: 'https://raadail.com',
+          CORS_ORIGINS: 'https://raadail.com',
+          EMAIL_ENABLED: 'true',
+          BREVO_API_KEY: 'xkeysib-valid-key',
+          BREVO_API_BASE_URL: 'http://api.brevo.com/v3',
+          SMTP_FROM_EMAIL: 'contact@raadail.com',
+        }),
+      /HTTPS/,
     )
     const prodEnv = loadEnv({
       NODE_ENV: 'production',
